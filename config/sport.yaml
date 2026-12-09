@@ -7,6 +7,10 @@
 #   2. il calcio va sempre per ultimo (ultimo: true);
 #   3. tra gli altri vale "priorita" (numero più basso = prima).
 #
+# torneo: <parola> = sport "a torneo" o campionato (calcio, tennis, basket...): nel post non compaiono
+#   le singole partite ma una riga per competizione, es. "Serie A · 6 partite · dalle 12:30 · DAZN, Sky Sport".
+#   Senza "torneo" lo sport è "a eventi" (F1, sci, ciclismo...) e ogni gara ha la sua riga.
+#
 # Per aggiungere uno sport: copia un blocco, cambia la chiave (minuscole e trattini bassi) e i valori.
 
 mesi_invernali: [11, 12, 1, 2, 3]
@@ -21,24 +25,24 @@ sport:
   sci_nordico: {nome: Sci nordico, colore: "#8DC3EE", invernale: true, priorita: 122, filigrana: nordico, hashtag: ["#scidifondo", "#saltoconglisci"]}
   snowboard_freestyle: {nome: Snowboard e freestyle, colore: "#7FCFE0", invernale: true, priorita: 123, filigrana: snowboard, hashtag: ["#snowboard"]}
   sport_ghiaccio: {nome: "Bob, slittino e ghiaccio", colore: "#A6C2E6", invernale: true, priorita: 124, filigrana: ghiaccio, hashtag: ["#bob", "#slittino"]}
-  hockey_ghiaccio: {nome: Hockey su ghiaccio, colore: "#9CB8D8", invernale: true, priorita: 125, filigrana: hockey, hashtag: ["#hockey"]}
+  hockey_ghiaccio: {nome: Hockey su ghiaccio, colore: "#9CB8D8", invernale: true, priorita: 125, filigrana: hockey, hashtag: ["#hockey"], torneo: partite}
   sport_invernali: {nome: Sport invernali, colore: "#7FB7E6", invernale: true, priorita: 126, filigrana: sci, hashtag: ["#sportinvernali"]}
 
   # --- Motori ---
   motorsport: {nome: Motorsport, colore: "#E0533D", priorita: 20, filigrana: pista, hashtag: ["#motorsport", "#f1"]}
 
   # --- Sport di squadra ---
-  basket: {nome: Basket, colore: "#E8893A", priorita: 30, filigrana: basket, hashtag: ["#basket", "#nba"]}
-  football_americano: {nome: Football americano, colore: "#B8865A", priorita: 40, filigrana: football, hashtag: ["#nfl"]}
-  pallavolo: {nome: Pallavolo, colore: "#A98BE0", priorita: 90, filigrana: pallavolo, hashtag: ["#volley", "#pallavolo"]}
-  rugby: {nome: Rugby, colore: "#C2565F", priorita: 100, filigrana: rugby, hashtag: ["#rugby"]}
-  pallanuoto: {nome: Pallanuoto, colore: "#4FA3C7", priorita: 101, filigrana: nuoto, hashtag: ["#pallanuoto"]}
-  pallamano: {nome: Pallamano, colore: "#D98C6A", priorita: 102, filigrana: podio, hashtag: ["#pallamano"]}
-  hockey_prato: {nome: Hockey su prato, colore: "#6FBF8F", priorita: 103, filigrana: hockey, hashtag: ["#hockeysuprato"]}
-  baseball: {nome: Baseball e softball, colore: "#C9A36B", priorita: 104, filigrana: podio, hashtag: ["#baseball"]}
+  basket: {nome: Basket, colore: "#E8893A", priorita: 30, filigrana: basket, hashtag: ["#basket", "#nba"], torneo: partite}
+  football_americano: {nome: Football americano, colore: "#B8865A", priorita: 40, filigrana: football, hashtag: ["#nfl"], torneo: partite}
+  pallavolo: {nome: Pallavolo, colore: "#A98BE0", priorita: 90, filigrana: pallavolo, hashtag: ["#volley", "#pallavolo"], torneo: partite}
+  rugby: {nome: Rugby, colore: "#C2565F", priorita: 100, filigrana: rugby, hashtag: ["#rugby"], torneo: partite}
+  pallanuoto: {nome: Pallanuoto, colore: "#4FA3C7", priorita: 101, filigrana: nuoto, hashtag: ["#pallanuoto"], torneo: partite}
+  pallamano: {nome: Pallamano, colore: "#D98C6A", priorita: 102, filigrana: podio, hashtag: ["#pallamano"], torneo: partite}
+  hockey_prato: {nome: Hockey su prato, colore: "#6FBF8F", priorita: 103, filigrana: hockey, hashtag: ["#hockeysuprato"], torneo: partite}
+  baseball: {nome: Baseball e softball, colore: "#C9A36B", priorita: 104, filigrana: podio, hashtag: ["#baseball"], torneo: partite}
 
   # --- Sport individuali ---
-  tennis: {nome: Tennis, colore: "#C8D64A", priorita: 50, filigrana: tennis, hashtag: ["#tennis"]}
+  tennis: {nome: Tennis, colore: "#C8D64A", priorita: 50, filigrana: tennis, hashtag: ["#tennis"], torneo: incontri}
   vela: {nome: Vela, colore: "#3F8FD2", priorita: 60, filigrana: vela, hashtag: ["#vela", "#sailing"]}
   triathlon: {nome: Triathlon, colore: "#3FC1B0", priorita: 70, filigrana: triathlon, hashtag: ["#triathlon"]}
   ciclismo: {nome: Ciclismo, colore: "#E07BA8", priorita: 80, filigrana: ciclismo, hashtag: ["#ciclismo"]}
@@ -49,13 +53,13 @@ sport:
   sport_combattimento: {nome: "Judo, boxe e lotta", colore: "#D46A6A", priorita: 85, filigrana: podio, hashtag: ["#judo", "#boxe"]}
   canottaggio_canoa: {nome: Canottaggio e canoa, colore: "#5BB0A6", priorita: 86, filigrana: nuoto, hashtag: ["#canottaggio", "#canoa"]}
   equitazione: {nome: Equitazione, colore: "#B5946B", priorita: 87, filigrana: podio, hashtag: ["#equitazione"]}
-  golf: {nome: Golf, colore: "#8CC56B", priorita: 88, filigrana: podio, hashtag: ["#golf"]}
+  golf: {nome: Golf, colore: "#8CC56B", priorita: 88, filigrana: podio, hashtag: ["#golf"], torneo: giri}
   tiro: {nome: "Tiro a segno, a volo e con l'arco", colore: "#C7A86A", priorita: 89, filigrana: biathlon, hashtag: ["#tiroconlarco"]}
   arrampicata: {nome: Arrampicata, colore: "#C98F5F", priorita: 91, filigrana: podio, hashtag: ["#arrampicata"]}
   sport_urbani: {nome: "Surf, skate e BMX", colore: "#5FC7C0", priorita: 92, filigrana: podio, hashtag: ["#surf", "#skateboarding"]}
-  racchette: {nome: "Tennistavolo, badminton e padel", colore: "#B9C95A", priorita: 93, filigrana: tennis, hashtag: ["#tennistavolo", "#padel"]}
+  racchette: {nome: "Tennistavolo, badminton e padel", colore: "#B9C95A", priorita: 93, filigrana: tennis, hashtag: ["#tennistavolo", "#padel"], torneo: incontri}
   pesi_pentathlon: {nome: "Pesi e pentathlon", colore: "#A8A39A", priorita: 94, filigrana: podio, hashtag: ["#pesistica"]}
   altri_olimpici: {nome: Altri sport olimpici, colore: "#B9B3A6", priorita: 110, filigrana: podio, hashtag: ["#olimpiadi"]}
 
   # --- Calcio: sempre per ultimo ---
-  calcio: {nome: Calcio, colore: "#4FAF7A", ultimo: true, priorita: 999, filigrana: calcio, hashtag: ["#calcio", "#seriea"]}
+  calcio: {nome: Calcio, colore: "#4FAF7A", ultimo: true, priorita: 999, filigrana: calcio, hashtag: ["#calcio", "#serieA"], torneo: partite}

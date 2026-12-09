@@ -6,6 +6,7 @@ from pathlib import Path
 
 from pit import diritti, grafica
 from pit.main import hashtag, raccogli
+from pit.riassunto import riassumi
 from pit.ordinamento import chiave_sport
 
 GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
@@ -31,7 +32,7 @@ def genera_settimana(lunedi: date, cartella: Path) -> dict | None:
     tutti = []
     for i in range(7):
         g = lunedi + timedelta(days=i)
-        eventi = diritti.applica(raccogli(g, demo=False), g)
+        eventi = riassumi(diritti.applica(raccogli(g, demo=False), g), g)
         if eventi:
             giorni.append((g, scegli(eventi, g)))
             tutti += eventi

@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from pit import diritti, grafica
+from pit.riassunto import riassumi
 from pit.fonti import calendari_manuali, football_data, openf1
 from pit.modelli import FUSO, Evento
 from pit.ordinamento import SPORT, chiave_sport, raggruppa
@@ -36,14 +37,20 @@ def raccogli(giorno: date, demo: bool) -> list[Evento]:
     return eventi
 
 
+def riga_testo(e: Evento) -> str:
+    """Una riga della didascalia; per i tornei aggiunge quante partite ci sono."""
+    tv = ", ".join(e.piattaforme) or "piattaforma da verificare"
+    extra = f" ({e.dettaglio.split(' · ')[0]})" if e.titolo == e.competizione and e.dettaglio else ""
+    return f"{e.ora} {e.titolo}{extra} · {tv}"
+
+
 def didascalia(gruppi, giorno: date) -> str:
     testi = grafica.date_testo(giorno)
     righe = [f"Lo sport di oggi in TV · {testi['data_breve']}", ""]
     for sport, eventi in gruppi:
         righe.append(grafica.nome_sport(sport).upper())
         for e in eventi:
-            tv = ", ".join(e.piattaforme) or "piattaforma da verificare"
-            righe.append(f"{e.ora} {e.titolo} · {tv}")
+            righe.append(riga_testo(e))
         righe.append("")
     righe.append("Orari italiani. Ogni mattina il palinsesto dello sport su @postointribuna")
     righe.append(" ".join(hashtag([s for s, _ in gruppi])))
@@ -82,7 +89,7 @@ def scegli_storia(eventi: list[Evento], giorno: date) -> list[Evento]:
 
 def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
     """Prepara tutti i contenuti del giorno nella cartella e restituisce il piano (None se non ci sono eventi)."""
-    eventi = diritti.applica(raccogli(giorno, demo), giorno)
+    eventi = riassumi(diritti.applica(raccogli(giorno, demo), giorno), giorno)
     if not eventi:
         print(f"Nessun evento per il {giorno}: niente da pubblicare.")
         return None
@@ -105,7 +112,7 @@ def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
                          datetime(giorno.year, giorno.month, giorno.day, ORA_MINIMA_POST, tzinfo=FUSO))
             file = grafica.post_singolo(f, sport, ev, giorno, cartella)
             testo = (f"{grafica.nome_sport(sport)} oggi in TV · {grafica.date_testo(giorno)['data_breve']}\n\n"
-                     + "\n".join(f"{e.ora} {e.titolo} · {', '.join(e.piattaforme) or 'da verificare'}" for e in ev)
+                     + "\n".join(riga_testo(e) for e in ev)
                      + "\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n"
                      + " ".join(hashtag([sport])))
             piano["post_singoli"].append({"file": file.name, "sport": sport, "pubblica_alle": orario.strftime("%H:%M"),
