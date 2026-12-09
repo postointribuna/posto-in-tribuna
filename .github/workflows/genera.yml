@@ -1,11 +1,9 @@
 name: Genera i contenuti del giorno
 
-# Ogni mattina prepara carosello, post singoli e storia del giorno.
-# Fase 1 (prototipo): NON pubblica su Instagram, salva le immagini come "artifact" scaricabile
-# dalla pagina Actions del repository.
+# Prepara carosello, post singoli e storia di un giorno e li salva come "artifact" scaricabile.
+# NON pubblica su Instagram.
+# Solo a mano, per provare: la generazione di ogni giorno ora la fa l'"Orologio".
 on:
-  schedule:
-    - cron: "17 5 * * *"   # 05:17 UTC = 06:17 in inverno, 07:17 con l'ora legale
   workflow_dispatch:
     inputs:
       data:

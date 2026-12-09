@@ -57,3 +57,22 @@ Le immagini si scaricano dal riquadro "Artifacts" in fondo all'esecuzione.
 - Eventi della notte (NBA, NFL): annunciarli la sera prima.
 - Anteprima su Telegram con tasto "Blocca".
 - Pubblicazione su Instagram (API ufficiale, account Business) e storie come video.
+
+## Funzionamento automatico (dall'11 dicembre 2026)
+
+- **Orologio** (`.github/workflows/orologio.yml`): gira ogni 15 minuti dalle 6 alle 22 (ora italiana).
+  - verso le 07:00 prepara il carosello e manda l'anteprima su Telegram con i tasti
+    *Pubblica ora*, *Blocca carosello*, *Blocca tutto oggi*, *Annulla blocchi*;
+  - alle 09:15 pubblica il carosello e la storia animata, se non è bloccato;
+  - i post singoli escono all'orario indicato, se non è stato premuto *Blocca tutto oggi*;
+  - il lunedì alle 08:00 pubblica il post della settimana;
+  - ogni giorno controlla la scadenza del token Instagram e avvisa su Telegram.
+- Le immagini stanno nel ramo `immagini`, servito da GitHub Pages; ogni salvataggio
+  cancella quelle più vecchie di 7 giorni.
+- Orari e data di inizio: `config/pubblicazione.yaml`. Storie promozionali: `config/promo.yaml`.
+
+## Aggiungere uno sport
+
+Da telefono: scheda **Issues → New issue → Nuovo sport o competizione**. Il controllo
+settimanale della domenica sera legge le richieste aperte, aggiunge lo sport
+(colore, hashtag, filigrana, diritti TV, calendario) e apre una pull request da approvare.

@@ -1,0 +1,7 @@
+# Orari della pubblicazione automatica (ora italiana). Il programma "orologio" controlla ogni 15 minuti.
+inizio: "2026-12-11"        # primo giorno di pubblicazione vera (prima escono solo le storie promo)
+ora_anteprima: "07:00"      # genera i contenuti e manda l'anteprima su Telegram con i tasti
+ora_carosello: "09:15"      # carosello del giorno + storia animata del mattino
+ora_settimanale: "08:00"    # lunedì: post "La settimana in TV"
+giorni_conservazione: 7     # le immagini più vecchie vengono cancellate da GitHub
+ritardo_massimo_min: 80     # un post singolo non esce se è in ritardo di più di così (l'evento sta per iniziare)

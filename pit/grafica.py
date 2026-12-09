@@ -28,6 +28,13 @@ def colore(sport: str) -> str:
     return SPORT.get(sport, {}).get("colore", "#C9A45C")
 
 
+def filigrana(sport: str) -> str:
+    """Disegno di sfondo dello sport (templates/filigrane/<nome>.svg), vuoto se non c'è."""
+    nome = SPORT.get(sport, {}).get("filigrana", "podio")
+    file = RADICE / "templates" / "filigrane" / f"{nome}.svg"
+    return file.read_text(encoding="utf-8") if file.exists() else ""
+
+
 def nome_sport(sport: str) -> str:
     return SPORT.get(sport, {}).get("nome", sport.replace("_", " ").capitalize())
 
@@ -80,9 +87,39 @@ class Fotografo:
         return file
 
 
+    def registra(self, modello: str, dati: dict, dimensioni: tuple[int, int], file_mp4: Path,
+                 durata_s: float = 7.0) -> Path:
+        """Registra la pagina animata e la salva come video MP4 per le storie (H.264, audio muto)."""
+        import shutil
+        import subprocess
+        import tempfile
+
+        larghezza, altezza = dimensioni
+        html = AMBIENTE.get_template(modello).render(larghezza=larghezza, altezza=altezza, logo=LOGO, **dati)
+        file_mp4.parent.mkdir(parents=True, exist_ok=True)
+        file_mp4.with_suffix(".html").write_text(html, encoding="utf-8")
+        cartella_tmp = Path(tempfile.mkdtemp())
+        contesto = self._browser.new_context(viewport={"width": larghezza, "height": altezza},
+                                             record_video_dir=str(cartella_tmp),
+                                             record_video_size={"width": larghezza, "height": altezza})
+        pagina = contesto.new_page()
+        pagina.set_content(html, wait_until="load")
+        pagina.wait_for_timeout(int(durata_s * 1000))
+        pagina.screenshot(path=str(file_mp4.with_suffix(".png")))  # ultimo fotogramma, di riserva
+        video = pagina.video.path()
+        contesto.close()
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.4", "-i", str(video),
+                        "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                        "-r", "30", "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", str(file_mp4)],
+                       check=True)
+        shutil.rmtree(cartella_tmp, ignore_errors=True)
+        return file_mp4
+
+
 def carosello(f: Fotografo, gruppi: list[tuple[str, list[Evento]]], giorno: date, cartella: Path) -> list[Path]:
     testi = date_testo(giorno)
-    gruppi = gruppi[:19]  # Instagram: massimo 20 immagini per carosello, la prima è la copertina
+    gruppi = gruppi[:9]  # API di Instagram: massimo 10 immagini per carosello, la prima è la copertina
     file = [f.scatta("copertina.html", {
         **testi,
         "gruppi": [{"nome": nome_sport(s), "colore": colore(s), "numero": len(ev)} for s, ev in gruppi],
@@ -116,6 +153,7 @@ def dati_slide(sport: str, eventi: list[Evento], testi: dict) -> dict:
         "colore": colore(sport),
         "tinta": tinta(colore(sport)),
         "competizioni": riassunto_competizioni(competizioni),
+        "filigrana": filigrana(sport),
         "eventi": eventi,
     }
 
@@ -130,5 +168,16 @@ def storia_mattino(f: Fotografo, eventi: list[Evento], giorno: date, cartella: P
     punta = max(eventi, key=lambda e: e.importanza) if eventi else None
     dati = [{"ora": e.ora, "titolo": e.titolo, "dettaglio": e.dettaglio, "competizione": e.competizione,
              "piattaforme": e.piattaforme, "colore": colore(e.sport), "punta": e is punta} for e in eventi]
-    return f.scatta("storia.html", {**date_testo(giorno), "eventi": dati}, STORIA,
-                    cartella / "storia_mattino.png", attesa_ms=3500)
+    return f.registra("storia.html", {**date_testo(giorno), "eventi": dati}, STORIA,
+                      cartella / "storia_mattino.mp4")
+
+
+def storia_promo(f: Fotografo, tipo: str, cartella: Path, nome: str) -> Path:
+    """Storie animate per far conoscere la pagina (testi in templates/promo.html)."""
+    sport = [(s, info) for s, info in SPORT.items() if s not in ("sport_invernali",)]
+    icone = []
+    for s, info in sport:
+        svg = filigrana(s)
+        if svg and info.get("filigrana") not in [i["nome"] for i in icone]:
+            icone.append({"nome": info.get("filigrana"), "svg": svg, "colore": info["colore"]})
+    return f.registra("promo.html", {"tipo": tipo, "icone": icone[:12]}, STORIA, cartella / f"{nome}.mp4")

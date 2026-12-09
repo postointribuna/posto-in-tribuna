@@ -48,7 +48,32 @@ def testo(messaggio: str) -> None:
         _chiama("sendMessage", {"chat_id": cid, "text": messaggio, "disable_web_page_preview": "true"})
 
 
-def anteprima(cartella: Path) -> None:
+TASTI = [("Pubblica ora", "pubblica"), ("Blocca carosello", "blocca")], [("Blocca tutto oggi", "blocca_tutto"), ("Annulla blocchi", "sblocca")]
+
+
+def tastiera(giorno: str) -> str:
+    return json.dumps({"inline_keyboard": [[{"text": t, "callback_data": f"pit|{giorno}|{a}"} for t, a in riga]
+                                           for riga in TASTI]})
+
+
+def leggi_tasti(giorno: str) -> list[tuple[str, str]]:
+    """Tasti premuti per quel giorno: [(id, azione)] in ordine. Telegram li conserva 24 ore."""
+    premuti = []
+    for agg in _chiama("getUpdates", {"allowed_updates": json.dumps(["message", "callback_query"])}):
+        cb = agg.get("callback_query")
+        if not cb:
+            continue
+        parti = (cb.get("data") or "").split("|")
+        if len(parti) == 3 and parti[0] == "pit" and parti[1] == giorno:
+            premuti.append((cb["id"], parti[2]))
+            try:
+                _chiama("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Ricevuto"})
+            except RuntimeError:
+                pass  # troppo tardi per rispondere: non importa
+    return premuti
+
+
+def anteprima(cartella: Path, con_tasti: bool = False) -> None:
     """Manda le immagini del carosello (album) e un riepilogo con orari dei post singoli e avvisi."""
     cid = chat_id()
     if not cid:
@@ -68,8 +93,15 @@ def anteprima(cartella: Path) -> None:
             righe.append(f"• {p['pubblica_alle']} {nome_sport(p['sport'])}")
     if piano["avvisi"]:
         righe += ["", "Da verificare:"] + [f"• {a}" for a in piano["avvisi"]]
-    righe += ["", "Per ora è solo un'anteprima: la pubblicazione su Instagram non è ancora attiva."]
-    _chiama("sendMessage", {"chat_id": cid, "text": "\n".join(righe)})
+    dati = {"chat_id": cid}
+    if con_tasti:
+        righe += ["", "Il carosello esce alle 9:15. Puoi pubblicarlo subito o bloccarlo con i tasti qui sotto",
+                  "(il programma li legge ogni 15 minuti)."]
+        dati["reply_markup"] = tastiera(piano["giorno"])
+    else:
+        righe += ["", "Anteprima di prova: niente viene pubblicato."]
+    dati["text"] = "\n".join(righe)
+    _chiama("sendMessage", dati)
 
 
 def main() -> None:

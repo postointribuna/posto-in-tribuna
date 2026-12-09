@@ -5,6 +5,7 @@ name: Promemoria Telegram richieste da approvare
 on:
   schedule:
     - cron: "41 7 * * *"   # 07:41 UTC = 08:41 in inverno, 09:41 con l'ora legale
+    - cron: "41 18 * * 0"  # domenica sera, per approvare il calendario della settimana
   workflow_dispatch:
 
 permissions:
