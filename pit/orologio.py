@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from pit import grafica, instagram, telegram
+from pit import grafica, instagram, palinsesto, telegram
 from pit.deposito import Deposito
 from pit.modelli import FUSO
 
@@ -52,6 +52,10 @@ class Orologio:
         self.nome_stato = f"{self.oggi.isoformat()}/stato.json"
 
     def _salva(self, messaggio: str) -> None:
+        try:  # la pagina "Palinsesto" non deve mai bloccare la pubblicazione
+            palinsesto.scrivi(self.dep.cartella, datetime.now(FUSO))
+        except Exception:
+            traceback.print_exc()
         self.dep.salva(messaggio, self.oggi)
 
     def _è_ora(self, testo: str) -> bool:
@@ -261,6 +265,8 @@ def main() -> None:
         except Exception as errore:  # un errore in un passo non deve fermare gli altri
             traceback.print_exc()
             _avvisa(f"Errore nell'orologio ({passo.__name__}): {errore}")
+    if not (o.dep.cartella / "index.html").exists():  # prima volta: crea la pagina Palinsesto
+        o._salva("Pagina Palinsesto")
 
 
 if __name__ == "__main__":
