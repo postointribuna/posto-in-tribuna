@@ -67,12 +67,15 @@ def anteprima_promo(video: Path, id_promo: str, quando: str) -> None:
     tasti = json.dumps({"inline_keyboard": [[{"text": t, "callback_data": f"pit|{id_promo}|{a}"} for t, a in riga]
                                             for riga in TASTI_PROMO]})
     didascalia = (f"Storia promozionale ({id_promo}), prevista alle {quando}.\n"
-                  "Esce solo se premi «Approva e pubblica» (il programma legge i tasti ogni 15 minuti).")
+                  "Esce solo se premi «Approva e pubblica». Il tasto viene letto al giro successivo dell'orologio (ogni 15 minuti):\nfinché non lo legge non cambia nulla, poi al posto dei tasti compare la conferma.")
     _chiama("sendVideo", {"chat_id": cid, "caption": didascalia, "reply_markup": tasti, "supports_streaming": "true"},
             {"video": (video.name, video.read_bytes(), "video/mp4")})
 
 
-def leggi_tasti(giorno: str) -> list[tuple[str, str]]:
+ETICHETTE = {"approva": "✅ Approvata: esce all'orario previsto", "scarta": "❌ Scartata: non esce"}
+
+
+def leggi_tasti(giorno: str, conferma: bool = False) -> list[tuple[str, str]]:
     """Tasti premuti per quel giorno: [(id, azione)] in ordine. Telegram li conserva 24 ore."""
     premuti = []
     for agg in _chiama("getUpdates", {"allowed_updates": json.dumps(["message", "callback_query"])}):
@@ -86,6 +89,15 @@ def leggi_tasti(giorno: str) -> list[tuple[str, str]]:
                 _chiama("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Ricevuto"})
             except RuntimeError:
                 pass  # troppo tardi per rispondere: non importa
+            msg = cb.get("message") or {}
+            if conferma and msg and parti[2] in ETICHETTE:
+                try:  # al posto dei tasti compare la scelta fatta
+                    _chiama("editMessageReplyMarkup", {
+                        "chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
+                        "reply_markup": json.dumps({"inline_keyboard": [[{"text": ETICHETTE[parti[2]],
+                                                                          "callback_data": "pit|fatto|nulla"}]]})})
+                except RuntimeError:
+                    pass
     return premuti
 
 

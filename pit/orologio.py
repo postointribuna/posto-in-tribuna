@@ -87,7 +87,7 @@ class Orologio:
                 telegram.anteprima_promo(video, p["id"], quando.strftime("%H:%M"))
                 fase = "in_attesa"
             if fase == "in_attesa":
-                for _, azione in telegram.leggi_tasti(p["id"]):
+                for _, azione in telegram.leggi_tasti(p["id"], conferma=True):
                     if azione == "approva":
                         fase = "approvata"
                     elif azione == "scarta":
