@@ -46,6 +46,14 @@ jobs:
           if [ "$DEMO" = "true" ]; then ARGS+=(--demo); fi
           python -m pit.main "${ARGS[@]}"
 
+      - name: Anteprima su Telegram
+        if: always()
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: python -m pit.telegram anteprima uscita
+
       - name: Salva le immagini
         uses: actions/upload-artifact@v4
         with:
