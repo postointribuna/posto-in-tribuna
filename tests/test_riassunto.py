@@ -30,3 +30,8 @@ def test_torneo_gia_unico_resta_com_e():
     e = ev("tennis", "Roland Garros", "Roland Garros", 11, ["Eurosport"])
     e.dettaglio = "Parigi · ottavi"
     assert riassumi([e], G)[0].dettaglio == "Parigi · ottavi"
+
+
+def test_nazionale_resta_singola():
+    e = ev("calcio_femminile", "Nazionale femminile", "Italia – Svezia", 18, ["Rai 2"])
+    assert riassumi([e], G)[0].titolo == "Italia – Svezia"

@@ -62,5 +62,8 @@ sport:
   pesi_pentathlon: {nome: "Pesi e pentathlon", colore: "#A8A39A", priorita: 94, filigrana: podio, hashtag: ["#pesistica"]}
   altri_olimpici: {nome: Altri sport olimpici, colore: "#B9B3A6", priorita: 110, filigrana: podio, hashtag: ["#olimpiadi"]}
 
+  # --- Calcio femminile: subito prima del calcio maschile ---
+  calcio_femminile: {nome: Calcio femminile, colore: "#C77DD1", priorita: 990, filigrana: calcio, hashtag: ["#calciofemminile"], torneo: partite}
+
   # --- Calcio: sempre per ultimo ---
   calcio: {nome: Calcio, colore: "#4FAF7A", ultimo: true, priorita: 999, filigrana: calcio, hashtag: ["#calcio", "#serieA"], torneo: partite}
