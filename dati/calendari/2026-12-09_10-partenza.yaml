@@ -1,0 +1,32 @@
+# Calendario per la partenza anticipata: sera di mercoledì 9 e giovedì 10 dicembre 2026. Orari italiani.
+# Fonti: OA Sport e Lo Slalom, "Sport in tv oggi mercoledì 9 dicembre"; Sky Sport, calendario Eurolega 2026-27.
+# Sport a torneo: una riga per partita, il programma le raggruppa per competizione.
+eventi:
+  # --- Mercoledì 9 dicembre ---
+  - {sport: basket, competizione: EuroCup, titolo: Lietkabelis – Roma, inizio: "2026-12-09 18:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: EuroCup, titolo: Slask – Trento, inizio: "2026-12-09 19:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: EuroCup, titolo: Napoli – Buducnost, inizio: "2026-12-09 20:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: EuroCup, titolo: Maxima Roma – Ankara, inizio: "2026-12-09 20:30", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Champions League, titolo: Varese – Bamberg, inizio: "2026-12-09 20:00", piattaforme: [DAZN]}
+  - {sport: basket, competizione: A1 femminile, titolo: Brixia – Battipaglia, inizio: "2026-12-09 20:00", piattaforme: [FLIMA]}
+  - {sport: basket, competizione: A1 femminile, titolo: Derthona – Sesto San Giovanni, inizio: "2026-12-09 20:00", piattaforme: [FLIMA]}
+  - {sport: basket, competizione: A1 femminile, titolo: Livorno – Broni, inizio: "2026-12-09 21:00", piattaforme: [FLIMA]}
+  - {sport: basket, competizione: A1 femminile, titolo: Costa Masnaga – Campobasso, inizio: "2026-12-09 21:00", piattaforme: [FLIMA]}
+  - {sport: pallavolo, competizione: CEV Cup, titolo: Stip – Piacenza, inizio: "2026-12-09 19:00", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: CEV Cup, titolo: Modena – Ankara, inizio: "2026-12-09 20:00", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Scandicci – Talmassons, inizio: "2026-12-09 19:30", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Brescia – Conegliano, inizio: "2026-12-09 20:00", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Chieri – Consolini, inizio: "2026-12-09 20:30", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Vallefoglia – Milano, inizio: "2026-12-09 20:30", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Busto Arsizio – Cuneo, inizio: "2026-12-09 20:30", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Bergamo – Firenze, inizio: "2026-12-09 20:30", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: A1 femminile, titolo: Macerata – Novara, inizio: "2026-12-09 20:30", piattaforme: [Rai Sport, DAZN]}
+  - {sport: pallamano, competizione: Europei femminili, titolo: Isole Far Oer – Polonia, inizio: "2026-12-09 18:00", piattaforme: [EHF TV]}
+  - {sport: pallamano, competizione: Europei femminili, titolo: Ucraina – Francia, inizio: "2026-12-09 20:30", piattaforme: [EHF TV]}
+  - {sport: calcio, competizione: Serie B, titolo: Verona – Avellino, inizio: "2026-12-09 19:00", piattaforme: [DAZN, LaB Channel]}
+  - {sport: calcio, competizione: Serie B, titolo: Arezzo – Cesena, inizio: "2026-12-09 20:00", piattaforme: [DAZN, LaB Channel]}
+  - {sport: calcio, competizione: Serie B, titolo: Catanzaro – Virtus Entella, inizio: "2026-12-09 20:00", piattaforme: [DAZN, LaB Channel]}
+  - {sport: calcio, competizione: Serie B, titolo: Empoli – Südtirol, inizio: "2026-12-09 20:00", piattaforme: [DAZN, LaB Channel]}
+  - {sport: calcio, competizione: Serie B, titolo: Palermo – Cremonese, inizio: "2026-12-09 20:00", piattaforme: [DAZN, LaB Channel]}
+  # --- Giovedì 10 dicembre (oltre agli sport invernali già nel calendario della Coppa del Mondo) ---
+  - {sport: basket, competizione: Eurolega, titolo: Olimpia Milano – Bayern Monaco, inizio: "2026-12-10 20:30", piattaforme: [Sky Sport, NOW]}
