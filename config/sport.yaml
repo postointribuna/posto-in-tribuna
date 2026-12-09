@@ -29,6 +29,7 @@ sport:
   sport_invernali: {nome: Sport invernali, colore: "#7FB7E6", invernale: true, priorita: 126, filigrana: sci, hashtag: ["#sportinvernali"]}
 
   # --- Motori ---
+  # Motorsport comprende: F1, F2, F3, Formula 4 italiana, Formula Regional, WEC, ELMS, Asian Le Mans Series, MotoGP...
   motorsport: {nome: Motorsport, colore: "#E0533D", priorita: 20, filigrana: pista, hashtag: ["#motorsport", "#f1"]}
 
   # --- Sport di squadra ---
