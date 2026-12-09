@@ -1,8 +1,9 @@
 # Storie promozionali da pubblicare in automatico (ora italiana).
 # tipo: lancio | orario | venerdi | calcio (testi in templates/promo.html)
+# Ognuna arriva prima su Telegram (fino a 3 ore prima) ed esce solo se premi «Approva e pubblica».
 # Per aggiungerne una: nuova riga con id unico, data e ora, tipo.
 storie:
-  - {id: promo-1, quando: "2026-12-09 18:30", tipo: lancio}
+  - {id: promo-1, quando: "2026-12-09 15:00", tipo: lancio}
   - {id: promo-2, quando: "2026-12-09 21:00", tipo: orario}
   - {id: promo-3, quando: "2026-12-10 12:30", tipo: venerdi}
   - {id: promo-4, quando: "2026-12-10 19:30", tipo: calcio}

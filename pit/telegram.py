@@ -56,6 +56,22 @@ def tastiera(giorno: str) -> str:
                                            for riga in TASTI]})
 
 
+TASTI_PROMO = [[("Approva e pubblica", "approva"), ("Scarta", "scarta")]]
+
+
+def anteprima_promo(video: Path, id_promo: str, quando: str) -> None:
+    """Manda il video della storia promozionale con i tasti per approvarla o scartarla."""
+    cid = chat_id()
+    if not cid:
+        return
+    tasti = json.dumps({"inline_keyboard": [[{"text": t, "callback_data": f"pit|{id_promo}|{a}"} for t, a in riga]
+                                            for riga in TASTI_PROMO]})
+    didascalia = (f"Storia promozionale ({id_promo}), prevista alle {quando}.\n"
+                  "Esce solo se premi «Approva e pubblica» (il programma legge i tasti ogni 15 minuti).")
+    _chiama("sendVideo", {"chat_id": cid, "caption": didascalia, "reply_markup": tasti, "supports_streaming": "true"},
+            {"video": (video.name, video.read_bytes(), "video/mp4")})
+
+
 def leggi_tasti(giorno: str) -> list[tuple[str, str]]:
     """Tasti premuti per quel giorno: [(id, azione)] in ordine. Telegram li conserva 24 ore."""
     premuti = []

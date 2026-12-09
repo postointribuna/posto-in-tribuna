@@ -59,29 +59,62 @@ class Orologio:
 
     # ------------------------------------------------------------------ storie promo
     def storie_promo(self) -> None:
+        """Ogni storia promo: anteprima su Telegram fino a 3 ore prima, esce all'orario solo se approvata."""
         stato = self.dep.leggi_stato("promo/stato.json")
+        cambiato = False
         for p in PROMO:
             quando = datetime.strptime(p["quando"], "%Y-%m-%d %H:%M").replace(tzinfo=FUSO)
-            if p["id"] in stato or not (quando <= self.adesso <= quando + timedelta(hours=6)):
+            fase = stato.get(p["id"])
+            if fase in ("pubblicata", "scartata", "scaduta", "in_corso") or (fase or "").startswith("errore"):
+                continue
+            if not (quando - timedelta(hours=3) <= self.adesso):
+                continue
+            if self.adesso > quando + timedelta(hours=6):
+                if fase == "in_attesa":
+                    stato[p["id"]] = "scaduta"
+                    cambiato = True
+                    _avvisa(f"Storia promo {p['id']} non approvata in tempo: non esce.")
                 continue
             cartella = self.dep.cartella / "promo"
-            with grafica.Fotografo() as f:
-                video = grafica.storia_promo(f, p["tipo"], cartella, p["id"])
-            instagram.converti_jpeg(cartella)
-            stato[p["id"]] = "in_corso"
+            video = cartella / f"{p['id']}.mp4"
+            if fase is None:  # prepara e chiedi l'approvazione
+                with grafica.Fotografo() as f:
+                    video = grafica.storia_promo(f, p["tipo"], cartella, p["id"])
+                instagram.converti_jpeg(cartella)
+                stato[p["id"]] = "in_attesa"
+                self.dep.scrivi_stato("promo/stato.json", stato)
+                self._salva(f"Storia promo {p['id']}")
+                telegram.anteprima_promo(video, p["id"], quando.strftime("%H:%M"))
+                fase = "in_attesa"
+            if fase == "in_attesa":
+                for _, azione in telegram.leggi_tasti(p["id"]):
+                    if azione == "approva":
+                        fase = "approvata"
+                    elif azione == "scarta":
+                        fase = "scartata"
+                if fase != "in_attesa":
+                    stato[p["id"]] = fase
+                    cambiato = True
+                    _avvisa(f"Storia promo {p['id']}: " + ("approvata, esce alle " + quando.strftime("%H:%M")
+                            if fase == "approvata" and self.adesso < quando else
+                            "approvata, esce adesso." if fase == "approvata" else "scartata, non esce."))
+            if fase == "approvata" and self.adesso >= quando:
+                stato[p["id"]] = "in_corso"
+                self.dep.scrivi_stato("promo/stato.json", stato)
+                self._salva(f"Pubblico storia promo {p['id']}")
+                url_video = self.dep.aspetta_online(f"promo/{video.name}")
+                url_img = self.dep.url(f"promo/{p['id']}.jpg")
+                try:
+                    instagram.pubblica_storia(url_video, url_img)
+                    stato[p["id"]] = "pubblicata"
+                    _avvisa(f"Storia promo {p['id']} pubblicata su Instagram.")
+                except RuntimeError as errore:
+                    stato[p["id"]] = f"errore: {errore}"
+                    _avvisa(f"Storia promo {p['id']} NON pubblicata: {errore}")
+                cambiato = True
+        if cambiato:
             self.dep.scrivi_stato("promo/stato.json", stato)
-            self._salva(f"Storia promo {p['id']}")
-            url_video = self.dep.aspetta_online(f"promo/{video.name}")
-            url_img = self.dep.url(f"promo/{video.with_suffix('.jpg').name}")
-            try:
-                instagram.pubblica_storia(url_video, url_img)
-                stato[p["id"]] = "pubblicata"
-                _avvisa(f"Storia promo pubblicata ({p['tipo']})")
-            except RuntimeError as errore:
-                stato[p["id"]] = f"errore: {errore}"
-                _avvisa(f"Storia promo NON pubblicata ({p['tipo']}): {errore}")
-            self.dep.scrivi_stato("promo/stato.json", stato)
-            self._salva(f"Stato storia promo {p['id']}")
+            self._salva("Stato storie promo")
 
     # ------------------------------------------------------------------ giornata
     def giornata(self) -> None:
