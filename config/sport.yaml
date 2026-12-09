@@ -1,0 +1,59 @@
+# Sport gestiti dalla pagina, con il loro colore e la priorità di ordinamento.
+# Regole di ordinamento (vedi pit/ordinamento.py):
+#   1. nella stagione invernale (mesi in "mesi_invernali") gli sport con invernale: true vanno per primi;
+#   2. il calcio va sempre per ultimo (ultimo: true);
+#   3. tra gli altri vale "priorita" (numero più basso = prima).
+
+mesi_invernali: [11, 12, 1, 2, 3]
+
+sport:
+  sport_invernali:
+    nome: Sport invernali
+    colore: "#7FB7E6"
+    invernale: true
+    priorita: 120   # fuori stagione vanno in fondo (prima solo del calcio)
+  motorsport:
+    nome: Motorsport
+    colore: "#E0533D"
+    priorita: 20
+  basket:
+    nome: Basket
+    colore: "#E8893A"
+    priorita: 30
+  football_americano:
+    nome: Football americano
+    colore: "#B8865A"
+    priorita: 40
+  tennis:
+    nome: Tennis
+    colore: "#C8D64A"
+    priorita: 50
+  vela:
+    nome: Vela
+    colore: "#3F8FD2"
+    priorita: 60
+  triathlon:
+    nome: Triathlon
+    colore: "#3FC1B0"
+    priorita: 70
+  ciclismo:
+    nome: Ciclismo
+    colore: "#E07BA8"
+    priorita: 80
+  pallavolo:
+    nome: Pallavolo
+    colore: "#A98BE0"
+    priorita: 90
+  rugby:
+    nome: Rugby
+    colore: "#C2565F"
+    priorita: 100
+  altri_olimpici:
+    nome: Altri sport olimpici
+    colore: "#B9B3A6"
+    priorita: 110
+  calcio:
+    nome: Calcio
+    colore: "#4FAF7A"
+    ultimo: true
+    priorita: 999

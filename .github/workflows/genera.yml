@@ -1,0 +1,54 @@
+name: Genera i contenuti del giorno
+
+# Ogni mattina prepara carosello, post singoli e storia del giorno.
+# Fase 1 (prototipo): NON pubblica su Instagram, salva le immagini come "artifact" scaricabile
+# dalla pagina Actions del repository.
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 05:17 UTC = 06:17 in inverno, 07:17 con l'ora legale
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Giorno da generare (AAAA-MM-GG), vuoto = oggi"
+        required: false
+      demo:
+        description: "Usa solo il calendario di esempio"
+        type: boolean
+        default: false
+
+jobs:
+  genera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installa le dipendenze
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Genera
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          DIRITTI_TV_CSV_URL: ${{ vars.DIRITTI_TV_CSV_URL }}
+          DIRITTI_ECCEZIONI_CSV_URL: ${{ vars.DIRITTI_ECCEZIONI_CSV_URL }}
+          DATA: ${{ inputs.data }}
+          DEMO: ${{ inputs.demo }}
+        run: |
+          ARGS=()
+          if [ -n "$DATA" ]; then ARGS+=(--data "$DATA"); fi
+          if [ "$DEMO" = "true" ]; then ARGS+=(--demo); fi
+          python -m pit.main "${ARGS[@]}"
+
+      - name: Salva le immagini
+        uses: actions/upload-artifact@v4
+        with:
+          name: contenuti
+          path: uscita/
+          retention-days: 7
