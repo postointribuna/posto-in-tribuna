@@ -1,5 +1,18 @@
-competizione,piattaforme,valida_dal,valida_al,note
-ESEMPIO Serie A,DAZN,2026-07-01,2027-06-30,Riga di esempio: da verificare prima dell'uso. Per le partite trasmesse anche da Sky usare il file eccezioni_tv.csv
-ESEMPIO Premier League,Sky Sport|NOW,2026-07-01,2027-06-30,Riga di esempio: da verificare
-ESEMPIO Coppa del Mondo sci alpino,Rai Sport|Eurosport,2026-10-01,2027-04-30,Riga di esempio: da verificare
-ESEMPIO NBA,Sky Sport|NBA League Pass,2026-10-01,2027-06-30,Riga di esempio: da verificare
+competizione,piattaforme,valida_dal,valida_al,note,fonte
+Coppa del Mondo sci alpino,Rai|Eurosport,2026-10-01,2027-04-30,"In chiaro su Rai 2 o Rai Sport (cambia gara per gara); in streaming anche Eurosport, discovery+, HBO Max, DAZN",https://www.oasport.it/2026/11/dove-vedere-in-tv-lo-sci-alpino-questo-fine-settimana-orari-gurgl-programma-streaming/
+Coppa del Mondo biathlon,Eurosport|DAZN,2026-11-01,2027-04-30,"Nessuna diretta TV in chiaro; streaming Eurosport, discovery+, HBO Max, DAZN",https://www.oasport.it/2026/12/a-che-ora-il-biathlon-oggi-startlist-sprint-hochfilzen-tv-streaming/
+Coppa del Mondo sci di fondo,Rai Sport|Eurosport,2026-11-01,2027-04-30,Rai Sport trasmette solo gare scelte: controllare il palinsesto settimanale,https://www.oasport.it/2026/12/calendario-sport-invernali-orari-settimana-7-13-dicembre-tv-streaming/
+Coppa del Mondo salto con gli sci,Eurosport,2026-11-01,2027-04-30,Streaming discovery+ / Eurosport,https://www.oasport.it/2026/11/calendario-sport-invernali-30-novembre-6-dicembre-orari-gare-dove-vederle-in-tv-e-streaming/
+Coppa del Mondo combinata nordica,Rai Sport|Eurosport,2026-11-01,2027-04-30,Rai Sport solo gare scelte,https://www.oasport.it/2026/12/calendario-sport-invernali-orari-settimana-7-13-dicembre-tv-streaming/
+NBA,Sky Sport|NOW,2026-10-01,2027-06-30,Sky Sport Basket (canale 205) e NOW,https://sport.sky.it/nba/nba-2026-2027-partite-tv-streaming-sky-now
+Eurolega,Sky Sport|NOW,2026-09-01,2027-06-30,Esclusiva Sky fino al 2027-28; le altre gare su EuroLeague TV,https://www.basket-mag.com/it/euroleague-tv-italia-guardare-partite-2026-2027/
+Eurocup,Sky Sport|NOW,2026-09-01,2027-06-30,Esclusiva Sky fino al 2027-28,https://www.sportcal.com/?p=143356
+Serie A basket,LBA TV,2026-09-01,2027-06-30,"Tutte su LBA TV; 2 partite a giornata anche su Sky Sport e NOW, circa 1 al mese in chiaro su Cielo: usare eccezioni_tv.csv",https://www.oasport.it/2026/10/calendario-serie-a-basket-orari-partite-3-4-ottobre-tv-programma-streaming/
+NFL,DAZN,2026-09-01,2027-02-28,NFL Game Pass su DAZN; una partita a settimana gratis con DAZN Freemium,https://www.mondomobileweb.it/326204-dazn-nfl-game-pass-i-piani-weekly-pro-tornano-anche-per-la-stagione-2026-ecco-i-prezzi/
+United Rugby Championship,Sky Sport|NOW,2026-09-01,2027-06-30,Benetton e Zebre; accordo Sky fino al 2029,https://www.sportcal.com/?p=153780
+Champions Cup rugby,DAZN,2026-10-01,2027-05-31,Diritti DAZN 2026-27 e 2027-28,https://www.sportcal.com/newsletters/dazn-strikes-epcr-rights-deal-for-italy-among-a-myriad-of-global-markets/
+Challenge Cup rugby,DAZN,2026-10-01,2027-05-31,Tutte le partite di Benetton e Zebre con commento italiano,https://sportcal.com/media/dazn-strikes-epcr-rights-deal-for-italy-among-a-myriad-of-global-markets/
+Formula 1,Sky Sport|NOW,2027-01-01,2027-12-31,"Esclusiva Sky fino al 2032; su TV8 in chiaro il GP di Monza e alcune gare live (usare eccezioni_tv.csv), le altre in differita",https://sport.sky.it/formula-1/2026/05/06/f1-su-sky-2026-2032-news
+Australian Open,Eurosport|DAZN,2027-01-01,2027-02-01,"Solo streaming: Eurosport su DAZN, HBO Max, discovery+ (dato dell'edizione 2026, da riconfermare)",https://www.calcioefinanza.it/?p=213950
+Serie A,DAZN,2026-07-01,2027-06-30,Tutte su DAZN; 3 partite a giornata anche su Sky Sport: usare eccezioni_tv.csv,https://techprincess.it/?p=695004
+Premier League,Sky Sport|NOW,2026-07-01,2027-06-30,,https://www.goal.com/it/liste/come-vedere-nba-2025-26-diretta-streaming-now-prime-video-sky-quando-inizia-come-abbonarsi-e-quanto-costa/bltece6b7cb094464ec
