@@ -9,7 +9,7 @@
   <div style="margin-top: 96px; display: flex; flex-direction: column; gap: 12px">
     <div style="font-size: 40px; font-weight: 500; letter-spacing: 2px; color: #C9A45C">{{ giorno_settimana }}</div>
     <div class="serif" style="font-size: 140px; font-weight: 600; line-height: 1.05">{{ giorno_mese }}</div>
-    <div style="font-size: 44px; margin-top: 8px">Lo sport di oggi in TV</div>
+    <div style="font-size: 44px; margin-top: 8px">{{ sottotitolo or "Lo sport di oggi in TV" }}</div>
   </div>
   <div style="margin-top: 72px; display: flex; flex-direction: column; border-bottom: 1px solid #2E3036">
     {% for g in gruppi[:7] %}

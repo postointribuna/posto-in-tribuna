@@ -3,6 +3,7 @@
 {# Usato sia per le slide del carosello sia per i post singoli (singolo = true) #}
 <div class="tela" style="--colore: {{ colore }}; padding: 72px; background: radial-gradient(110% 60% at 100% 0%, {{ tinta }} 0%, #0E0F12 55%)">
   <div style="position: absolute; left: 0; right: 0; top: 0; height: 14px; background: {{ colore }}"></div>
+  {% if filigrana %}<div class="filigrana" style="color: {{ colore }}">{{ filigrana|safe }}</div>{% endif %}
   <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px">
     <div class="marchio"><svg width="52" height="52" viewBox="0 0 200 200">{{ logo|safe }}</svg><div class="nome">POSTO IN TRIBUNA</div></div>
     <div class="tenue" style="font-size: 24px">{{ data_breve }}</div>
@@ -12,9 +13,9 @@
   <div class="tenue" style="font-size: 28px; margin-top: 16px">{{ competizioni }}</div>
   <div style="margin-top: 32px; display: flex; flex-direction: column; border-bottom: 1px solid #2E3036">
     {% for e in eventi %}
-    <div class="riga">
+    <div class="riga"{% if e.colore %} style="--colore: {{ e.colore }}"{% endif %}>
       <div class="ora">{{ e.ora }}</div>
-      <div class="testo"><div class="titolo">{{ e.titolo }}</div><div class="sotto tenue">{{ e.dettaglio or e.competizione }}</div></div>
+      <div class="testo"><div class="titolo">{{ e.titolo }}</div><div class="sotto tenue">{% if e.sport_nome %}{{ e.sport_nome }} · {% endif %}{{ e.dettaglio or e.competizione }}</div></div>
       <div class="tv">
         {% for p in e.piattaforme[:2] %}<span class="pillola{% if e.importanza >= 3 %} piena{% endif %}">{{ p }}</span>{% endfor %}
         {% if not e.piattaforme %}<span class="pillola mancante">da verificare</span>{% endif %}

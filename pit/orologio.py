@@ -1,0 +1,234 @@
+"""L'orologio: parte ogni 15 minuti e fa quello che è previsto a quell'ora.
+
+- storie promozionali (config/promo.yaml) all'orario indicato
+- dal giorno di inizio (config/pubblicazione.yaml):
+  07:00  genera i contenuti del giorno e manda l'anteprima su Telegram con i tasti
+  08:00  (solo lunedì) post "La settimana in TV"
+  09:15  carosello + storia animata del mattino (o prima, se premi "Pubblica ora")
+  durante il giorno: i post singoli all'orario scritto nel piano
+- tasti Telegram: Pubblica ora / Blocca carosello / Blocca tutto oggi / Annulla blocchi
+- controllo del token Instagram una volta al giorno
+- pulizia delle immagini più vecchie di una settimana
+Ogni azione viene segnata nello stato (ramo "immagini") prima di passare alla successiva,
+così un post non esce mai due volte.
+"""
+from __future__ import annotations
+
+import os
+import traceback
+from datetime import date, datetime, time as orario, timedelta
+from pathlib import Path
+
+import yaml
+
+from pit import grafica, instagram, telegram
+from pit.deposito import Deposito
+from pit.modelli import FUSO
+
+RADICE = Path(__file__).resolve().parents[1]
+CONF = yaml.safe_load((RADICE / "config" / "pubblicazione.yaml").read_text(encoding="utf-8"))
+PROMO = yaml.safe_load((RADICE / "config" / "promo.yaml").read_text(encoding="utf-8")).get("storie", [])
+
+
+def _ora(testo: str) -> orario:
+    h, m = testo.split(":")
+    return orario(int(h), int(m))
+
+
+def _avvisa(testo: str) -> None:
+    if os.environ.get("TELEGRAM_BOT_TOKEN"):
+        try:
+            telegram.testo(testo)
+        except Exception as errore:
+            print("Telegram non raggiungibile:", errore)
+
+
+class Orologio:
+    def __init__(self, adesso: datetime | None = None, cartella: Path = Path("pubblico")):
+        self.adesso = adesso or datetime.now(FUSO)
+        self.oggi = self.adesso.date()
+        self.dep = Deposito(cartella, CONF.get("giorni_conservazione", 7))
+        self.cartella_oggi = self.dep.cartella / self.oggi.isoformat()
+        self.nome_stato = f"{self.oggi.isoformat()}/stato.json"
+
+    def _salva(self, messaggio: str) -> None:
+        self.dep.salva(messaggio, self.oggi)
+
+    def _è_ora(self, testo: str) -> bool:
+        return self.adesso.time() >= _ora(testo)
+
+    # ------------------------------------------------------------------ storie promo
+    def storie_promo(self) -> None:
+        stato = self.dep.leggi_stato("promo/stato.json")
+        for p in PROMO:
+            quando = datetime.strptime(p["quando"], "%Y-%m-%d %H:%M").replace(tzinfo=FUSO)
+            if p["id"] in stato or not (quando <= self.adesso <= quando + timedelta(hours=6)):
+                continue
+            cartella = self.dep.cartella / "promo"
+            with grafica.Fotografo() as f:
+                video = grafica.storia_promo(f, p["tipo"], cartella, p["id"])
+            instagram.converti_jpeg(cartella)
+            stato[p["id"]] = "in_corso"
+            self.dep.scrivi_stato("promo/stato.json", stato)
+            self._salva(f"Storia promo {p['id']}")
+            url_video = self.dep.aspetta_online(f"promo/{video.name}")
+            url_img = self.dep.url(f"promo/{video.with_suffix('.jpg').name}")
+            try:
+                instagram.pubblica_storia(url_video, url_img)
+                stato[p["id"]] = "pubblicata"
+                _avvisa(f"Storia promo pubblicata ({p['tipo']})")
+            except RuntimeError as errore:
+                stato[p["id"]] = f"errore: {errore}"
+                _avvisa(f"Storia promo NON pubblicata ({p['tipo']}): {errore}")
+            self.dep.scrivi_stato("promo/stato.json", stato)
+            self._salva(f"Stato storia promo {p['id']}")
+
+    # ------------------------------------------------------------------ giornata
+    def giornata(self) -> None:
+        if self.oggi < date.fromisoformat(CONF["inizio"]) or not self._è_ora(CONF["ora_anteprima"]):
+            return
+        stato = self.dep.leggi_stato(self.nome_stato)
+        piano_file = self.cartella_oggi / "piano.json"
+
+        # 1. genera e manda l'anteprima
+        if not stato.get("generato"):
+            from pit.main import genera
+            piano = genera(self.oggi, self.cartella_oggi)
+            stato["generato"] = True
+            stato["vuoto"] = piano is None
+            if piano:
+                instagram.converti_jpeg(self.cartella_oggi)
+            self.dep.scrivi_stato(self.nome_stato, stato)
+            self._salva(f"Contenuti del {self.oggi}")
+            if piano:
+                telegram.anteprima(self.cartella_oggi, con_tasti=True)
+            else:
+                _avvisa(f"{self.oggi}: nessun evento trovato, oggi non esce il carosello.")
+            avviso = instagram.controlla_token()
+            if avviso:
+                _avvisa(avviso)
+
+        # 2. tasti premuti su Telegram
+        gestiti = set(stato.get("tasti_gestiti", []))
+        for id_tasto, azione in telegram.leggi_tasti(self.oggi.isoformat()):
+            if id_tasto in gestiti:
+                continue
+            gestiti.add(id_tasto)
+            if azione == "pubblica":
+                stato["pubblica_ora"] = True
+                stato.pop("blocca_carosello", None)
+                _avvisa("Ricevuto: il carosello esce subito (entro pochi minuti).")
+            elif azione == "blocca":
+                stato["blocca_carosello"] = True
+                _avvisa("Ricevuto: carosello di oggi bloccato.")
+            elif azione == "blocca_tutto":
+                stato["blocca_tutto"] = True
+                _avvisa("Ricevuto: oggi non esce più niente.")
+            elif azione == "sblocca":
+                stato.pop("blocca_carosello", None)
+                stato.pop("blocca_tutto", None)
+                _avvisa("Ricevuto: blocchi annullati, la pubblicazione riprende.")
+        stato["tasti_gestiti"] = sorted(gestiti)
+        self.dep.scrivi_stato(self.nome_stato, stato)
+        if stato.get("vuoto") or not piano_file.exists():
+            self._salva(f"Stato del {self.oggi}")
+            return
+        import json
+        piano = json.loads(piano_file.read_text(encoding="utf-8"))
+        bloccato_tutto = stato.get("blocca_tutto")
+
+        # 3. post settimanale del lunedì
+        if self.oggi.weekday() == 0 and self._è_ora(CONF["ora_settimanale"]) and not stato.get("settimanale") \
+                and not bloccato_tutto:
+            self._esegui(stato, "settimanale", self._pubblica_settimanale)
+
+        # 4. carosello + storia del mattino
+        if not stato.get("carosello") and not bloccato_tutto and not stato.get("blocca_carosello") \
+                and (self._è_ora(CONF["ora_carosello"]) or stato.get("pubblica_ora")):
+            self._esegui(stato, "carosello", lambda: self._pubblica_carosello(piano))
+            if stato.get("carosello") == "pubblicato" and not stato.get("storia"):
+                self._esegui(stato, "storia", lambda: self._pubblica_storia(piano))
+
+        # 5. post singoli
+        post = stato.setdefault("post", {})
+        for p in piano.get("post_singoli", []):
+            if p["file"] in post or bloccato_tutto:
+                continue
+            quando = datetime.combine(self.oggi, _ora(p["pubblica_alle"]), tzinfo=FUSO)
+            if self.adesso < quando:
+                continue
+            if self.adesso > quando + timedelta(minutes=CONF.get("ritardo_massimo_min", 80)):
+                post[p["file"]] = "saltato (troppo tardi)"
+                continue
+            post[p["file"]] = "in_corso"
+            self.dep.scrivi_stato(self.nome_stato, stato)
+            self._salva(f"Post {p['file']}")
+            try:
+                url = self.dep.aspetta_online(f"{self.oggi.isoformat()}/{Path(p['file']).with_suffix('.jpg').name}")
+                instagram.pubblica_singolo(None, url.rsplit("/", 1)[1], p.get("didascalia", ""), url=url)
+                post[p["file"]] = "pubblicato"
+            except Exception as errore:
+                post[p["file"]] = f"errore: {errore}"
+                _avvisa(f"Post {p['sport']} NON pubblicato: {errore}")
+        self.dep.scrivi_stato(self.nome_stato, stato)
+        self._salva(f"Stato del {self.oggi}")
+
+    def _esegui(self, stato: dict, chiave: str, azione) -> None:
+        stato[chiave] = "in_corso"  # segnato prima: se qualcosa si interrompe non si ripubblica
+        self.dep.scrivi_stato(self.nome_stato, stato)
+        self._salva(f"{chiave} del {self.oggi}")
+        try:
+            azione()
+            stato[chiave] = "pubblicato"
+        except Exception as errore:
+            traceback.print_exc()
+            stato[chiave] = f"errore: {errore}"
+            _avvisa(f"{chiave.capitalize()} del {self.oggi} NON pubblicato: {errore}")
+        self.dep.scrivi_stato(self.nome_stato, stato)
+        self._salva(f"Stato {chiave} del {self.oggi}")
+
+    def _url_cartella(self) -> str:
+        return self.dep.url(self.oggi.isoformat())
+
+    def _pubblica_carosello(self, piano: dict) -> None:
+        primo = Path(piano["carosello"][0]).with_suffix(".jpg").name
+        self.dep.aspetta_online(f"{self.oggi.isoformat()}/{primo}")
+        os.environ["URL_IMMAGINI"] = self._url_cartella()
+        instagram.pubblica_carosello(self.cartella_oggi)
+        _avvisa(f"Carosello del {self.oggi} pubblicato su @postointribuna")
+
+    def _pubblica_storia(self, piano: dict) -> None:
+        storia = piano["storie"][0]
+        url_video = self.dep.aspetta_online(f"{self.oggi.isoformat()}/{storia['video']}")
+        url_img = self.dep.url(f"{self.oggi.isoformat()}/{Path(storia['immagine']).with_suffix('.jpg').name}")
+        instagram.pubblica_storia(url_video, url_img)
+
+    def _pubblica_settimanale(self) -> None:
+        from pit.settimana import genera_settimana
+
+        risultato = genera_settimana(self.oggi, self.cartella_oggi)
+        if not risultato:
+            raise RuntimeError("nessun evento in calendario per la settimana")
+        instagram.converti_jpeg(self.cartella_oggi)
+        self._salva(f"Post settimanale del {self.oggi}")
+        nomi = [Path(n).with_suffix(".jpg").name for n in risultato["file"]]
+        self.dep.aspetta_online(f"{self.oggi.isoformat()}/{nomi[0]}")
+        os.environ["URL_IMMAGINI"] = self._url_cartella()
+        instagram.pubblica_carosello_file(nomi, risultato["didascalia"])
+        _avvisa("Post settimanale pubblicato su @postointribuna")
+
+
+def main() -> None:
+    o = Orologio()
+    o.dep.apri()
+    print(f"Orologio: {o.adesso:%Y-%m-%d %H:%M}")
+    for passo in (o.storie_promo, o.giornata):
+        try:
+            passo()
+        except Exception as errore:  # un errore in un passo non deve fermare gli altri
+            traceback.print_exc()
+            _avvisa(f"Errore nell'orologio ({passo.__name__}): {errore}")
+
+
+if __name__ == "__main__":
+    main()

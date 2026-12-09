@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block corpo %}
+{# Storie animate per far conoscere la pagina. tipo: lancio | orario | venerdi | calcio #}
+<style>
+@keyframes sale { from { opacity: 0; transform: translateY(60px) } to { opacity: 1; transform: none } }
+@keyframes appare { from { opacity: 0 } to { opacity: 1 } }
+@keyframes zoom { from { opacity: 0; transform: scale(.6) } to { opacity: 1; transform: scale(1) } }
+@keyframes cresce { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes pulsa { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+@keyframes scorre { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.a0 { animation: appare .8s ease-out both }
+.a1 { animation: sale .9s cubic-bezier(.2,.7,.2,1) .3s both }
+.a2 { animation: sale .9s cubic-bezier(.2,.7,.2,1) .8s both }
+.a3 { animation: sale .9s cubic-bezier(.2,.7,.2,1) 1.4s both }
+.a4 { animation: sale .9s cubic-bezier(.2,.7,.2,1) 2.0s both }
+.a5 { animation: appare 1s ease-out 2.8s both }
+.logo { animation: zoom 1.1s cubic-bezier(.2,.8,.2,1.2) .2s both }
+.barra { transform-origin: center; animation: cresce 1.2s cubic-bezier(.2,.7,.2,1) 1s both }
+.pulsa { animation: pulsa 1.8s ease-in-out 3s infinite }
+.nastro { display: flex; gap: 40px; width: max-content; animation: scorre 14s linear infinite }
+.icona { width: 150px; height: 150px; flex: none; opacity: .85 }
+.icona svg { width: 100%; height: 100% }
+.titolo { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; line-height: 1.08 }
+</style>
+<div class="tela" style="padding: 230px 90px; align-items: center; text-align: center; background: radial-gradient(100% 55% at 50% 30%, #221E15 0%, #0E0F12 70%)">
+
+{% if tipo == "lancio" %}
+  <svg class="logo" width="300" height="300" viewBox="0 0 200 200">{{ logo|safe }}</svg>
+  <div class="titolo a1" style="font-size: 116px; margin-top: 60px">Posto <span style="font-style: italic; color: #C9A45C">in</span> Tribuna</div>
+  <div class="barra" style="width: 220px; height: 4px; background: #C9A45C; margin-top: 36px"></div>
+  <div class="a2" style="font-size: 34px; font-weight: 600; letter-spacing: 8px; color: #C9A45C; margin-top: 36px">IL PALINSESTO DELLO SPORT</div>
+  <div class="a3" style="font-size: 46px; margin-top: 70px; line-height: 1.35">Ogni giorno gli eventi sportivi<br>e <span style="color: #C9A45C">dove vederli in TV</span></div>
+  <div class="a5 pulsa" style="margin-top: auto; padding: 22px 48px; border: 2px solid #C9A45C; border-radius: 999px; font-size: 36px; font-weight: 600">Segui @postointribuna</div>
+
+{% elif tipo == "orario" %}
+  <div class="a0 marchio"><svg width="64" height="64" viewBox="0 0 200 200">{{ logo|safe }}</svg><div class="nome" style="font-size: 24px">POSTO IN TRIBUNA</div></div>
+  <div class="a1 tenue" style="font-size: 40px; margin-top: 110px">Ogni mattina alle</div>
+  <div class="titolo logo" style="font-size: 260px; color: #C9A45C; margin-top: 10px">9:15</div>
+  <div class="a2" style="font-size: 46px; line-height: 1.35; margin-top: 30px">tutti gli eventi del giorno,<br>sport per sport,<br>con il canale dove vederli</div>
+  <div class="a3" style="width: 1080px; overflow: hidden; margin: 90px -90px 0">
+    <div class="nastro">
+      {% for i in icone + icone %}<div class="icona" style="color: {{ i.colore }}">{{ i.svg|safe }}</div>{% endfor %}
+    </div>
+  </div>
+  <div class="a5 tenue" style="margin-top: auto; font-size: 32px">@postointribuna</div>
+
+{% elif tipo == "venerdi" %}
+  <div class="a0 marchio"><svg width="64" height="64" viewBox="0 0 200 200">{{ logo|safe }}</svg><div class="nome" style="font-size: 24px">POSTO IN TRIBUNA</div></div>
+  <div class="a1" style="font-size: 36px; font-weight: 600; letter-spacing: 10px; color: #C9A45C; margin-top: 130px">SI PARTE</div>
+  <div class="titolo logo" style="font-size: 150px; margin-top: 30px">Venerdì<br>11 dicembre</div>
+  <div class="barra" style="width: 220px; height: 4px; background: #C9A45C; margin-top: 50px"></div>
+  <div class="a2" style="font-size: 46px; line-height: 1.35; margin-top: 50px">Il primo palinsesto<br>esce alle <span style="color: #C9A45C; font-weight: 600">9:15</span></div>
+  <div class="a3 tenue" style="font-size: 36px; margin-top: 40px">Attiva le notifiche per non perderlo</div>
+  <div class="a5 pulsa" style="margin-top: auto; padding: 22px 48px; border: 2px solid #C9A45C; border-radius: 999px; font-size: 36px; font-weight: 600">Segui @postointribuna</div>
+
+{% elif tipo == "calcio" %}
+  <div class="a0 marchio"><svg width="64" height="64" viewBox="0 0 200 200">{{ logo|safe }}</svg><div class="nome" style="font-size: 24px">POSTO IN TRIBUNA</div></div>
+  <div class="titolo a1" style="font-size: 104px; margin-top: 110px">Non solo calcio.</div>
+  <div class="a2" style="font-size: 44px; line-height: 1.4; margin-top: 50px">Sci, biathlon, basket, rugby,<br>volley, vela, ciclismo, tennis…</div>
+  <div class="a3" style="width: 1080px; overflow: hidden; margin: 70px -90px 0">
+    <div class="nastro">
+      {% for i in icone + icone %}<div class="icona" style="color: {{ i.colore }}">{{ i.svg|safe }}</div>{% endfor %}
+    </div>
+  </div>
+  <div class="a4" style="font-size: 46px; margin-top: 70px">E il calcio? <span style="color: #4FAF7A; font-weight: 600">Sempre per ultimo.</span></div>
+  <div class="a5 pulsa" style="margin-top: auto; padding: 22px 48px; border: 2px solid #C9A45C; border-radius: 999px; font-size: 36px; font-weight: 600">Segui @postointribuna</div>
+{% endif %}
+
+</div>
+{% endblock %}

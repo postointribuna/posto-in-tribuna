@@ -17,7 +17,7 @@ from pathlib import Path
 from pit import diritti, grafica
 from pit.fonti import calendari_manuali, football_data, openf1
 from pit.modelli import FUSO, Evento
-from pit.ordinamento import chiave_sport, raggruppa
+from pit.ordinamento import SPORT, chiave_sport, raggruppa
 
 MAX_POST_SINGOLI = 5
 ANTICIPO_POST_SINGOLO = timedelta(minutes=90)
@@ -46,8 +46,20 @@ def didascalia(gruppi, giorno: date) -> str:
             righe.append(f"{e.ora} {e.titolo} · {tv}")
         righe.append("")
     righe.append("Orari italiani. Ogni mattina il palinsesto dello sport su @postointribuna")
-    righe.append("#sportintv #dovevederlo #postointribuna")
+    righe.append(" ".join(hashtag([s for s, _ in gruppi])))
     return "\n".join(righe)
+
+
+def hashtag(sport: list[str], massimo: int = 5) -> list[str]:
+    """Instagram accetta al massimo 5 hashtag per post: quelli della pagina + uno per i primi sport."""
+    from pit.ordinamento import CONFIG
+
+    tag = list(CONFIG.get("hashtag_pagina", []))
+    for s in sport:
+        for t in SPORT.get(s, {}).get("hashtag", [])[:1]:
+            if t not in tag and len(tag) < massimo:
+                tag.append(t)
+    return tag[:massimo]
 
 
 def scegli_storia(eventi: list[Evento], giorno: date) -> list[Evento]:
@@ -68,25 +80,12 @@ def scegli_storia(eventi: list[Evento], giorno: date) -> list[Evento]:
     return sorted(scelti, key=lambda e: (chiave_sport(e.sport, giorno)[0], e.inizio))
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--data", help="giorno nel formato AAAA-MM-GG (predefinito: oggi)")
-    parser.add_argument("--demo", action="store_true", help="usa solo i calendari di esempio")
-    parser.add_argument("--uscita", default="uscita", help="cartella dei risultati")
-    args = parser.parse_args()
-
-    if args.data:
-        giorno = date.fromisoformat(args.data)
-    elif args.demo:
-        giorno = calendari_manuali.data_demo()  # l'esempio ha una data fissa
-    else:
-        giorno = datetime.now(FUSO).date()
-    cartella = Path(args.uscita) / giorno.isoformat()
-
-    eventi = diritti.applica(raccogli(giorno, args.demo), giorno)
+def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
+    """Prepara tutti i contenuti del giorno nella cartella e restituisce il piano (None se non ci sono eventi)."""
+    eventi = diritti.applica(raccogli(giorno, demo), giorno)
     if not eventi:
         print(f"Nessun evento per il {giorno}: niente da pubblicare.")
-        return
+        return None
     gruppi = raggruppa(eventi, giorno)
 
     piano = {"giorno": giorno.isoformat(), "carosello": [], "post_singoli": [], "storie": [], "avvisi": []}
@@ -105,10 +104,16 @@ def main() -> None:
             orario = max(min(e.inizio for e in ev) - ANTICIPO_POST_SINGOLO,
                          datetime(giorno.year, giorno.month, giorno.day, ORA_MINIMA_POST, tzinfo=FUSO))
             file = grafica.post_singolo(f, sport, ev, giorno, cartella)
-            piano["post_singoli"].append({"file": file.name, "sport": sport, "pubblica_alle": orario.strftime("%H:%M")})
+            testo = (f"{grafica.nome_sport(sport)} oggi in TV · {grafica.date_testo(giorno)['data_breve']}\n\n"
+                     + "\n".join(f"{e.ora} {e.titolo} · {', '.join(e.piattaforme) or 'da verificare'}" for e in ev)
+                     + "\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n"
+                     + " ".join(hashtag([sport])))
+            piano["post_singoli"].append({"file": file.name, "sport": sport, "pubblica_alle": orario.strftime("%H:%M"),
+                                          "didascalia": testo})
 
         storia = grafica.storia_mattino(f, scegli_storia(eventi, giorno), giorno, cartella)
-        piano["storie"].append({"file": storia.name, "html": storia.with_suffix(".html").name})
+        piano["storie"].append({"video": storia.name, "immagine": storia.with_suffix(".png").name,
+                                "pubblica_alle": "09:15"})
 
     piano["avvisi"] = [f"{e.ora} {e.titolo} ({e.competizione}): piattaforma da verificare"
                        for e in eventi if e.senza_piattaforma]
@@ -119,6 +124,25 @@ def main() -> None:
     for avviso in piano["avvisi"]:
         print("ATTENZIONE:", avviso)
 
+    return piano
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data", help="giorno nel formato AAAA-MM-GG (predefinito: oggi)")
+    parser.add_argument("--demo", action="store_true", help="usa solo i calendari di esempio")
+    parser.add_argument("--uscita", default="uscita", help="cartella dei risultati")
+    args = parser.parse_args()
+
+    if args.data:
+        giorno = date.fromisoformat(args.data)
+    elif args.demo:
+        giorno = calendari_manuali.data_demo()  # l'esempio ha una data fissa
+    else:
+        giorno = datetime.now(FUSO).date()
+    cartella = Path(args.uscita) / giorno.isoformat()
+
+    genera(giorno, cartella, args.demo)
 
 if __name__ == "__main__":
     main()

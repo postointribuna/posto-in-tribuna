@@ -90,28 +90,86 @@ def _didascalia(cartella: Path) -> str:
 
 def pubblica_carosello(cartella: Path) -> str:
     piano = json.loads((cartella / "piano.json").read_text(encoding="utf-8"))
+    nomi = [Path(n).with_suffix(".jpg").name for n in piano["carosello"]]
+    return pubblica_carosello_file(nomi, _didascalia(cartella))
+
+
+def pubblica_carosello_file(nomi: list[str], didascalia: str) -> str:
+    """Carosello da file già online (URL_IMMAGINI). Instagram: da 2 a 10 immagini, oltre si taglia."""
     ig = account_id()
-    nomi = [Path(n).with_suffix(".jpg").name for n in piano["carosello"]][:20]  # massimo 20 per carosello
+    nomi = nomi[:10]
+    if len(nomi) == 1:
+        return pubblica_singolo(None, nomi[0], didascalia)
     figli = []
     for nome in nomi:
         c = _post(f"{ig}/media", image_url=_url(nome), is_carousel_item="true")["id"]
         _attendi(c)
         figli.append(c)
-    contenitore = _post(f"{ig}/media", media_type="CAROUSEL", children=",".join(figli),
-                        caption=_didascalia(cartella))["id"]
+    if len(didascalia) > LIMITE_DIDASCALIA:
+        didascalia = didascalia[: LIMITE_DIDASCALIA - 1] + "…"
+    contenitore = _post(f"{ig}/media", media_type="CAROUSEL", children=",".join(figli), caption=didascalia)["id"]
     _attendi(contenitore)
     pubblicato = _post(f"{ig}/media_publish", creation_id=contenitore)["id"]
     print(f"Carosello pubblicato: {pubblicato} ({len(figli)} immagini)")
     return pubblicato
 
 
-def pubblica_singolo(cartella: Path, nome: str, didascalia: str = "") -> str:
+def pubblica_singolo(cartella: Path | None, nome: str, didascalia: str = "", url: str | None = None) -> str:
     ig = account_id()
-    contenitore = _post(f"{ig}/media", image_url=_url(nome), caption=didascalia)["id"]
+    contenitore = _post(f"{ig}/media", image_url=url or _url(nome), caption=didascalia[:LIMITE_DIDASCALIA])["id"]
     _attendi(contenitore)
     pubblicato = _post(f"{ig}/media_publish", creation_id=contenitore)["id"]
     print(f"Post pubblicato: {pubblicato} ({nome})")
     return pubblicato
+
+
+def pubblica_storia(url_video: str | None = None, url_immagine: str | None = None) -> str:
+    """Pubblica una storia: prima prova il video animato, se Instagram lo rifiuta usa l'immagine."""
+    ig = account_id()
+    tentativi = []
+    if url_video:
+        tentativi.append({"media_type": "STORIES", "video_url": url_video})
+    if url_immagine:
+        tentativi.append({"media_type": "STORIES", "image_url": url_immagine})
+    ultimo_errore = None
+    for parametri in tentativi:
+        try:
+            contenitore = _post(f"{ig}/media", **parametri)["id"]
+            _attendi(contenitore, massimo_s=600)
+            pubblicato = _post(f"{ig}/media_publish", creation_id=contenitore)["id"]
+            print(f"Storia pubblicata: {pubblicato} ({'video' if 'video_url' in parametri else 'immagine'})")
+            return pubblicato
+        except RuntimeError as errore:
+            print("Storia non riuscita con", list(parametri)[1], "->", errore)
+            ultimo_errore = errore
+    raise RuntimeError(f"Storia non pubblicata: {ultimo_errore}")
+
+
+def controlla_token() -> str | None:
+    """Restituisce un avviso se il token non è valido o scade entro 10 giorni, altrimenti None."""
+    try:
+        r = requests.get(f"{API}/debug_token", params={"input_token": _token(), "access_token": _token()}, timeout=60)
+        dati = r.json().get("data", {})
+    except Exception as errore:  # rete giù: non è un problema del token
+        print("Controllo token non riuscito:", errore)
+        return None
+    if r.status_code != 200 or not dati:
+        try:
+            account_id()  # se l'API risponde, il token funziona anche se debug_token non è disponibile
+            return None
+        except RuntimeError as errore:
+            return f"Il token Instagram non funziona più ({errore}). Va rigenerato nella dashboard Meta."
+    if not dati.get("is_valid", True):
+        return "Il token Instagram non è più valido: va rigenerato nella dashboard Meta."
+    scade = dati.get("expires_at") or 0
+    if scade:
+        giorni = (scade - time.time()) / 86400
+        if giorni < 10:
+            return f"Il token Instagram scade tra {max(0, int(giorni))} giorni: rigeneralo nella dashboard Meta."
+        print(f"Token valido, scade tra {int(giorni)} giorni")
+    else:
+        print("Token valido, senza scadenza")
+    return None
 
 
 def converti_jpeg(cartella: Path) -> list[Path]:
@@ -135,6 +193,8 @@ def main() -> None:
             print("JPEG:", p)
     elif comando == "carosello":
         pubblica_carosello(Path(sys.argv[2]))
+    elif comando == "token":
+        print(controlla_token() or "Token a posto")
     elif comando == "singolo":
         pubblica_singolo(Path(sys.argv[2]), sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "")
 

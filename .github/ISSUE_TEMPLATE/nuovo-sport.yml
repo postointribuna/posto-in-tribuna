@@ -1,0 +1,22 @@
+name: Nuovo sport o competizione
+description: Chiedi di aggiungere uno sport o una competizione alla pagina
+title: "Nuovo sport: "
+labels: ["nuovo-sport"]
+body:
+  - type: input
+    id: sport
+    attributes:
+      label: Sport
+      description: Per esempio "Padel", "Pattinaggio di figura", "Formula E"
+    validations:
+      required: true
+  - type: textarea
+    id: competizioni
+    attributes:
+      label: Competizioni da seguire
+      description: Le competizioni o i tornei che ti interessano (se non lo sai, lascia vuoto)
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: Qualunque indicazione utile (squadre italiane, atleti, quanto spazio dargli)
