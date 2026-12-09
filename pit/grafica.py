@@ -96,6 +96,18 @@ def carosello(f: Fotografo, gruppi: list[tuple[str, list[Evento]]], giorno: date
     return file
 
 
+def riassunto_competizioni(nomi: list[str]) -> str:
+    """Riga sotto il titolo: "Coppa del Mondo · sci di fondo, salto" invece di ripetere il prefisso."""
+    prefisso = "Coppa del Mondo "
+    if len(nomi) > 1 and all(n.startswith(prefisso) for n in nomi):
+        nomi = [n[len(prefisso):] for n in nomi]
+        testo = "Coppa del Mondo · " + ", ".join(nomi[:3])
+    else:
+        testo = ", ".join(nomi[:2])
+    altri = len(nomi) - (3 if testo.startswith("Coppa del Mondo · ") else 2)
+    return testo + (" e altre" if altri > 0 else "")
+
+
 def dati_slide(sport: str, eventi: list[Evento], testi: dict) -> dict:
     competizioni = list(dict.fromkeys(e.competizione for e in eventi))
     return {
@@ -103,7 +115,7 @@ def dati_slide(sport: str, eventi: list[Evento], testi: dict) -> dict:
         "nome": nome_sport(sport),
         "colore": colore(sport),
         "tinta": tinta(colore(sport)),
-        "competizioni": ", ".join(competizioni[:2]) + (" e altre" if len(competizioni) > 2 else ""),
+        "competizioni": riassunto_competizioni(competizioni),
         "eventi": eventi,
     }
 
@@ -115,7 +127,8 @@ def post_singolo(f: Fotografo, sport: str, eventi: list[Evento], giorno: date, c
 
 
 def storia_mattino(f: Fotografo, eventi: list[Evento], giorno: date, cartella: Path) -> Path:
+    punta = max(eventi, key=lambda e: e.importanza) if eventi else None
     dati = [{"ora": e.ora, "titolo": e.titolo, "dettaglio": e.dettaglio, "competizione": e.competizione,
-             "piattaforme": e.piattaforme, "colore": colore(e.sport)} for e in eventi]
+             "piattaforme": e.piattaforme, "colore": colore(e.sport), "punta": e is punta} for e in eventi]
     return f.scatta("storia.html", {**date_testo(giorno), "eventi": dati}, STORIA,
                     cartella / "storia_mattino.png", attesa_ms=3500)

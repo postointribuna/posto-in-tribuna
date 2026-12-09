@@ -64,7 +64,8 @@ def scegli_storia(eventi: list[Evento], giorno: date) -> list[Evento]:
     for e in per_merito:  # se gli sport sono meno di tre, completo
         if e not in scelti and len(scelti) < 3:
             scelti.append(e)
-    return sorted(scelti, key=lambda e: (chiave_sport(e.sport, giorno), e.inizio))
+    # In ordine di orario, ma il calcio resta comunque in fondo
+    return sorted(scelti, key=lambda e: (chiave_sport(e.sport, giorno)[0], e.inizio))
 
 
 def main() -> None:

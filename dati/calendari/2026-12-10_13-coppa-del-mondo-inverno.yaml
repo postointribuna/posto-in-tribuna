@@ -1,0 +1,48 @@
+# Sport invernali, Coppe del Mondo, 10-13 dicembre 2026. Orari italiani.
+# Fonte: OA Sport, "Calendario sport invernali, orari settimana 7-13 dicembre"
+# https://www.oasport.it/2026/12/calendario-sport-invernali-orari-settimana-7-13-dicembre-tv-streaming/
+# Escluse prove cronometrate e qualificazioni. Le piattaforme scritte qui valgono più della tabella diritti.
+eventi:
+  # --- Sci alpino ---
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Discesa femminile, dettaglio: Beaver Creek (USA), inizio: "2026-12-11 19:00", importanza: 3, piattaforme: [Rai 2, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Gigante maschile, dettaglio: Val d'Isère (FRA) · 2ª manche 13:00, inizio: "2026-12-12 10:00", importanza: 3, piattaforme: [Rai 2, Rai Sport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Discesa femminile, dettaglio: Beaver Creek (USA), inizio: "2026-12-12 19:00", importanza: 3, piattaforme: [Rai 2, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Slalom maschile, dettaglio: Val d'Isère (FRA) · 2ª manche 13:00, inizio: "2026-12-13 10:00", importanza: 3, piattaforme: [Rai 2, Rai Sport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Super-G femminile, dettaglio: Beaver Creek (USA), inizio: "2026-12-13 19:00", importanza: 3, piattaforme: [Rai 2, discovery+]}
+  # --- Biathlon ---
+  - {sport: biathlon, competizione: Coppa del Mondo biathlon, titolo: Sprint femminile, dettaglio: Le Grand-Bornand (FRA), inizio: "2026-12-10 14:15", importanza: 2, piattaforme: [discovery+]}
+  - {sport: biathlon, competizione: Coppa del Mondo biathlon, titolo: Sprint maschile, dettaglio: Le Grand-Bornand (FRA), inizio: "2026-12-11 14:15", importanza: 2, piattaforme: [discovery+]}
+  - {sport: biathlon, competizione: Coppa del Mondo biathlon, titolo: Inseguimento femminile, dettaglio: Le Grand-Bornand (FRA), inizio: "2026-12-12 12:15", importanza: 2, piattaforme: [discovery+]}
+  - {sport: biathlon, competizione: Coppa del Mondo biathlon, titolo: Inseguimento maschile, dettaglio: Le Grand-Bornand (FRA), inizio: "2026-12-12 14:45", importanza: 2, piattaforme: [discovery+]}
+  - {sport: biathlon, competizione: Coppa del Mondo biathlon, titolo: Mass start femminile, dettaglio: Le Grand-Bornand (FRA), inizio: "2026-12-13 12:15", importanza: 2, piattaforme: [discovery+]}
+  - {sport: biathlon, competizione: Coppa del Mondo biathlon, titolo: Mass start maschile, dettaglio: Le Grand-Bornand (FRA), inizio: "2026-12-13 14:45", importanza: 2, piattaforme: [discovery+]}
+  # --- Sci nordico: fondo, salto, combinata ---
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Fondo · Team sprint, dettaglio: Davos (SUI) · finali 18:00, inizio: "2026-12-11 16:00", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Fondo · Sprint TL, dettaglio: Davos (SUI) · finali 17:00, inizio: "2026-12-12 14:30", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Fondo · 5 km heat TL, dettaglio: Davos (SUI), inizio: "2026-12-13 16:00", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino F, dettaglio: Titisee-Neustadt (GER), inizio: "2026-12-11 11:45", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Squadre maschile, dettaglio: Titisee-Neustadt (GER), inizio: "2026-12-11 16:10", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino F, dettaglio: Titisee-Neustadt (GER), inizio: "2026-12-12 13:00", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino M, dettaglio: Titisee-Neustadt (GER), inizio: "2026-12-12 15:40", importanza: 2, piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino F, dettaglio: Titisee-Neustadt (GER), inizio: "2026-12-13 13:30", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino M, dettaglio: Titisee-Neustadt (GER), inizio: "2026-12-13 15:30", importanza: 2, piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Gundersen F, dettaglio: Val di Fiemme (ITA) · fondo 13:00, inizio: "2026-12-12 08:30", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Gundersen M, dettaglio: Val di Fiemme (ITA) · fondo 13:45, inizio: "2026-12-12 09:15", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Squadre M, dettaglio: Val di Fiemme (ITA) · fondo 12:30, inizio: "2026-12-13 09:00", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  # --- Snowboard e freestyle ---
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo freestyle, titolo: Ski cross, dettaglio: Val Thorens (FRA), inizio: "2026-12-10 12:30", piattaforme: [discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo freestyle, titolo: Ski cross, dettaglio: Val Thorens (FRA), inizio: "2026-12-11 11:30", piattaforme: [discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo snowboard, titolo: Snowboard · Halfpipe, dettaglio: Secret Garden (CHN), inizio: "2026-12-11 04:00", piattaforme: [discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo snowboard, titolo: Snowboard · Gigante parallelo, dettaglio: Cortina (ITA), inizio: "2026-12-12 17:30", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo freestyle, titolo: Freestyle · Slopestyle, dettaglio: Breckenridge (USA), inizio: "2026-12-12 20:00", piattaforme: [discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo snowboard, titolo: Snowboard cross, dettaglio: Cervinia (ITA), inizio: "2026-12-13 10:45", importanza: 2, piattaforme: [Rai Sport, discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo snowboard, titolo: Snowboard · Slopestyle, dettaglio: Breckenridge (USA), inizio: "2026-12-13 20:00", piattaforme: [discovery+]}
+  # --- Bob, slittino, skeleton ---
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo skeleton, titolo: Skeleton maschile, dettaglio: Igls (AUT), inizio: "2026-12-11 09:30", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo skeleton, titolo: Skeleton femminile, dettaglio: Igls (AUT), inizio: "2026-12-11 13:30", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo slittino, titolo: Slittino · Doppio maschile, dettaglio: Pyeongchang (KOR), inizio: "2026-12-12 07:00", piattaforme: [discovery+]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob · Monobob femminile, dettaglio: Igls (AUT), inizio: "2026-12-12 11:00", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob a quattro, dettaglio: Igls (AUT), inizio: "2026-12-12 15:00", importanza: 2, piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo slittino, titolo: Slittino · Singolo maschile, dettaglio: Pyeongchang (KOR), inizio: "2026-12-13 08:40", piattaforme: [discovery+]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob a due femminile, dettaglio: Igls (AUT), inizio: "2026-12-13 09:00", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob a quattro, dettaglio: Igls (AUT), inizio: "2026-12-13 13:00", importanza: 2, piattaforme: [discovery+, YouTube IBSF]}

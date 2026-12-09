@@ -7,11 +7,37 @@
 mesi_invernali: [11, 12, 1, 2, 3]
 
 sport:
-  sport_invernali:
-    nome: Sport invernali
+  # Sport invernali: tutti con invernale: true, colori della famiglia "ghiaccio".
+  sci_alpino:
+    nome: Sci alpino
     colore: "#7FB7E6"
     invernale: true
     priorita: 120   # fuori stagione vanno in fondo (prima solo del calcio)
+  biathlon:
+    nome: Biathlon
+    colore: "#5FA8E0"
+    invernale: true
+    priorita: 121
+  sci_nordico:
+    nome: Sci nordico
+    colore: "#8DC3EE"
+    invernale: true
+    priorita: 122
+  snowboard_freestyle:
+    nome: Snowboard e freestyle
+    colore: "#7FCFE0"
+    invernale: true
+    priorita: 123
+  sport_ghiaccio:
+    nome: Bob, slittino e ghiaccio
+    colore: "#A6C2E6"
+    invernale: true
+    priorita: 124
+  sport_invernali:   # categoria generica, usata dal calendario di esempio
+    nome: Sport invernali
+    colore: "#7FB7E6"
+    invernale: true
+    priorita: 125
   motorsport:
     nome: Motorsport
     colore: "#E0533D"
