@@ -49,6 +49,7 @@ jobs:
           DATA_SCELTA: ${{ inputs.data }}
         run: |
           python -m playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg
           DATA="${DATA_SCELTA:-$(TZ=Europe/Rome date +%F)}"
           echo "DATA=$DATA" >> "$GITHUB_ENV"
           python -m pit.main --data "$DATA"
