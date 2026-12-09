@@ -1,0 +1,17 @@
+# CALENDARIO DI ESEMPIO: eventi, orari e piattaforme inventati per provare la grafica.
+# Viene letto solo con l'opzione --demo. Non usare come dato reale.
+eventi:
+  - {sport: sport_invernali, competizione: Coppa del Mondo sci alpino, titolo: Discesa maschile, dettaglio: Sci alpino · Val Gardena, inizio: "2026-12-13 10:30", importanza: 3, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sport_invernali, competizione: Coppa del Mondo biathlon, titolo: Sprint femminile, dettaglio: Biathlon, inizio: "2026-12-13 11:45", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sport_invernali, competizione: Coppa del Mondo sci alpino, titolo: Gigante femminile, dettaglio: Sci alpino, inizio: "2026-12-13 13:30", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sport_invernali, competizione: Coppa del Mondo salto, titolo: Trampolino lungo, dettaglio: Salto con gli sci, inizio: "2026-12-13 16:00", piattaforme: [Eurosport]}
+  - {sport: basket, competizione: NBA, titolo: Celtics – Knicks, dettaglio: NBA · stanotte, inizio: "2026-12-13 01:00", importanza: 2, piattaforme: [Sky Sport, NBA League Pass]}
+  - {sport: basket, competizione: NBA, titolo: Lakers – Warriors, dettaglio: NBA · stanotte, inizio: "2026-12-13 04:30", piattaforme: [NBA League Pass]}
+  - {sport: pallavolo, competizione: Superlega, titolo: Trento – Perugia, inizio: "2026-12-13 18:00", importanza: 2, piattaforme: [Rai Sport]}
+  - {sport: rugby, competizione: Champions Cup, titolo: Benetton – Leinster, inizio: "2026-12-13 14:00"}
+  - {sport: calcio, competizione: Serie A, titolo: Bologna – Torino, inizio: "2026-12-13 12:30", piattaforme: [DAZN]}
+  - {sport: calcio, competizione: Serie A, titolo: Roma – Atalanta, inizio: "2026-12-13 18:00", piattaforme: [DAZN, Sky Sport]}
+  - {sport: calcio, competizione: Serie A, titolo: Inter – Napoli, inizio: "2026-12-13 20:45", importanza: 3, piattaforme: [DAZN]}
+  - {sport: calcio, competizione: Premier League, titolo: Arsenal – Chelsea, inizio: "2026-12-13 16:00", piattaforme: [Sky Sport]}
+  - {sport: calcio, competizione: LaLiga, titolo: Real Madrid – Sevilla, inizio: "2026-12-13 21:00", piattaforme: [DAZN]}
+  - {sport: calcio, competizione: Serie A, titolo: Genoa – Lecce, inizio: "2026-12-13 15:00", piattaforme: [DAZN]}

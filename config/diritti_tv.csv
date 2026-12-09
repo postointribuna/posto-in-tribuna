@@ -1,0 +1,5 @@
+competizione,piattaforme,valida_dal,valida_al,note
+ESEMPIO Serie A,DAZN,2026-07-01,2027-06-30,Riga di esempio: da verificare prima dell'uso. Per le partite trasmesse anche da Sky usare il file eccezioni_tv.csv
+ESEMPIO Premier League,Sky Sport|NOW,2026-07-01,2027-06-30,Riga di esempio: da verificare
+ESEMPIO Coppa del Mondo sci alpino,Rai Sport|Eurosport,2026-10-01,2027-04-30,Riga di esempio: da verificare
+ESEMPIO NBA,Sky Sport|NBA League Pass,2026-10-01,2027-06-30,Riga di esempio: da verificare

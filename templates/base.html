@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0E0F12; }
+.tela { width: {{ larghezza }}px; height: {{ altezza }}px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #EDE6D6; }
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+.marchio { display: flex; align-items: center; gap: 16px; flex: none; }
+.marchio .nome { font-size: 22px; font-weight: 600; letter-spacing: 6px; color: #C9A45C; }
+.tenue { color: #9A968C; }
+.pillola { padding: 8px 18px; border: 1.5px solid var(--colore); border-radius: 999px; font-size: 20px;
+  font-weight: 600; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+.pillola.piena { background: var(--colore); color: #0E0F12; }
+.pillola.mancante { border-style: dashed; color: #9A968C; border-color: #5A5850; }
+.riga { display: flex; align-items: center; gap: 32px; padding: 24px 0; border-top: 1px solid #2E3036; }
+.riga .ora { width: 120px; font-size: 40px; font-weight: 600; color: var(--colore); flex: none; }
+.riga .testo { flex: 1; min-width: 0; }
+.riga .titolo { font-size: 38px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga .sotto { font-size: 24px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga .tv { width: 290px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+</style>
+</head>
+<body>
+{% block corpo %}{% endblock %}
+</body>
+</html>

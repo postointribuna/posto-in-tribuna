@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block corpo %}
+{# Storia del mattino: i tre eventi da non perdere. Le animazioni partono al caricamento:
+   per il video si registra la pagina per alcuni secondi. #}
+<style>
+@keyframes sale { from { opacity: 0; transform: translateY(48px) } to { opacity: 1; transform: none } }
+@keyframes appare { from { opacity: 0 } to { opacity: 1 } }
+@keyframes cresce { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.a0 { animation: appare .8s ease-out both }
+.a1 { animation: sale .9s cubic-bezier(.2,.7,.2,1) .2s both }
+.a2 { animation: sale .9s cubic-bezier(.2,.7,.2,1) .5s both }
+.barra { transform-origin: left; animation: cresce 1.2s cubic-bezier(.2,.7,.2,1) .4s both }
+.fine { animation: appare 1s ease-out 2.4s both }
+</style>
+<div class="tela" style="padding: 200px 96px; background: radial-gradient(120% 60% at 50% 0%, #1D1A14 0%, #0E0F12 60%)">
+  <div class="a0" style="display: flex; justify-content: space-between; align-items: center">
+    <div class="marchio"><svg width="60" height="60" viewBox="0 0 200 200">{{ logo|safe }}</svg><div class="nome" style="font-size: 24px">POSTO IN TRIBUNA</div></div>
+    <div class="tenue" style="font-size: 26px">{{ data_breve }}</div>
+  </div>
+  <div class="serif a1" style="margin-top: 40px; font-size: 100px; font-weight: 600; line-height: 1.1">Oggi in tribuna</div>
+  <div class="barra" style="width: 160px; height: 4px; background: #C9A45C; margin-top: 20px"></div>
+  <div class="tenue a2" style="font-size: 32px; margin-top: 20px">I tre eventi da non perdere</div>
+  <div style="margin-top: 44px; display: flex; flex-direction: column; gap: 24px">
+    {% for e in eventi %}
+    <div style="--colore: {{ e.colore }}; animation: sale .9s cubic-bezier(.2,.7,.2,1) {{ 0.9 + loop.index0 * 0.4 }}s both; padding: 32px 36px; border: {{ '2px solid ' ~ e.colore if loop.first else '1px solid #2E3036' }}; border-radius: 20px; background: #15161A; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 16px"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{ e.colore }}"></span><span style="font-size: 44px; font-weight: 600; color: {{ e.colore }}">{{ e.ora }}</span></div>
+      <div style="font-size: 46px; font-weight: 500">{{ e.titolo }}</div>
+      <div class="tenue" style="font-size: 28px">{{ e.dettaglio or e.competizione }}</div>
+      <div style="display: flex; gap: 12px; margin-top: 12px">
+        {% for p in e.piattaforme[:2] %}<span class="pillola" style="font-size: 22px">{{ p }}</span>{% endfor %}
+        {% if not e.piattaforme %}<span class="pillola mancante">da verificare</span>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="fine" style="margin-top: auto; text-align: center; font-size: 32px; font-weight: 600; color: #C9A45C">Il programma completo è nel post di oggi</div>
+</div>
+{% endblock %}
