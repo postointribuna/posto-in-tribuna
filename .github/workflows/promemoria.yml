@@ -1,0 +1,36 @@
+name: Promemoria Telegram richieste da approvare
+
+# Ogni giorno controlla se ci sono richieste di modifica aperte (es. il calendario del lunedì)
+# e, se ce ne sono, manda su Telegram i link per approvarle.
+on:
+  schedule:
+    - cron: "41 7 * * *"   # 07:41 UTC = 08:41 in inverno, 09:41 con l'ora legale
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  promemoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Cerca richieste aperte e avvisa
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: |
+          APERTE=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json title,url --jq '.[] | "• \(.title)\n  \(.url)"')
+          if [ -n "$APERTE" ]; then
+            python -m pit.telegram testo "Richieste da approvare su GitHub:
+          $APERTE"
+          else
+            echo "Nessuna richiesta aperta."
+          fi
