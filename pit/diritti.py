@@ -23,12 +23,16 @@ CONFIG = Path(__file__).resolve().parents[1] / "config"
 
 
 def _leggi_csv(variabile: str, file: str) -> list[dict]:
+    """Prima la tabella del progetto, poi (se c'è) il Google Sheet: le righe del foglio si aggiungono
+    e, per la stessa competizione, prevalgono. Così le competizioni nuove non spariscono mai."""
+    righe = list(csv.DictReader(io.StringIO((CONFIG / file).read_text(encoding="utf-8"))))
     url = os.environ.get(variabile)
     if url:
-        testo = requests.get(url, timeout=30).text
-    else:
-        testo = (CONFIG / file).read_text(encoding="utf-8")
-    return list(csv.DictReader(io.StringIO(testo)))
+        try:
+            righe += list(csv.DictReader(io.StringIO(requests.get(url, timeout=30).text)))
+        except requests.RequestException as errore:
+            print(f"Foglio {variabile} non raggiungibile, uso solo la tabella del progetto: {errore}")
+    return righe
 
 
 def _piattaforme(valore: str) -> list[str]:

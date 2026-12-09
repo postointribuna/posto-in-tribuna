@@ -30,3 +30,7 @@ eventi:
   - {sport: calcio, competizione: Serie B, titolo: Palermo – Cremonese, inizio: "2026-12-09 20:00", piattaforme: [DAZN, LaB Channel]}
   # --- Giovedì 10 dicembre (oltre agli sport invernali già nel calendario della Coppa del Mondo) ---
   - {sport: basket, competizione: Eurolega, titolo: Olimpia Milano – Bayern Monaco, inizio: "2026-12-10 20:30", piattaforme: [Sky Sport, NOW]}
+  # --- Tennis: Next Gen ATP Finals, Reggio Calabria (SuperTennis) ---
+  - {sport: tennis, competizione: Next Gen ATP Finals, titolo: Next Gen ATP Finals, dettaglio: "Reggio Calabria · gironi, sessioni 14:00 e 19:30", inizio: "2026-12-10 14:00", importanza: 2, piattaforme: [SuperTennis]}
+  - {sport: tennis, competizione: Next Gen ATP Finals, titolo: Next Gen ATP Finals, dettaglio: "Reggio Calabria · gironi, sessioni 14:00 e 19:30", inizio: "2026-12-11 14:00", importanza: 2, piattaforme: [SuperTennis]}
+  - {sport: tennis, competizione: Next Gen ATP Finals, titolo: Next Gen ATP Finals, dettaglio: "Reggio Calabria · semifinali", inizio: "2026-12-12 19:00", importanza: 2, piattaforme: [SuperTennis]}

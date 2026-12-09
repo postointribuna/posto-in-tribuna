@@ -108,7 +108,7 @@ def anteprima(cartella: Path, con_tasti: bool = False) -> None:
         for p in sorted(piano["post_singoli"], key=lambda p: p["pubblica_alle"]):
             righe.append(f"• {p['pubblica_alle']} {nome_sport(p['sport'])}")
     if piano["avvisi"]:
-        righe += ["", "Da verificare:"] + [f"• {a}" for a in piano["avvisi"]]
+        righe += ["", "Esclusi perché manca chi li trasmette (aggiungili alla tabella diritti):"] + [f"• {a}" for a in piano["avvisi"]]
     dati = {"chat_id": cid}
     if con_tasti:
         righe += ["", "Il carosello esce alle 9:15. Puoi pubblicarlo subito o bloccarlo con i tasti qui sotto",
