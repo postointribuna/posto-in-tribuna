@@ -15,7 +15,8 @@ from pit.ordinamento import SPORT
 def riassumi(eventi: list[Evento], giorno: date) -> list[Evento]:
     risultato, gruppi = [], {}
     for e in eventi:
-        if SPORT.get(e.sport, {}).get("torneo"):
+        # Le partite delle nazionali restano singole ("Italia – Svezia"): sono poche e sono l'evento
+        if SPORT.get(e.sport, {}).get("torneo") and not e.competizione.lower().startswith("nazionale"):
             gruppi.setdefault((e.sport, e.competizione), []).append(e)
         else:
             risultato.append(e)
