@@ -1,0 +1,83 @@
+name: Pubblica su Instagram
+
+# Per ora solo a mano (Actions → Run workflow):
+#   verifica  = controlla il collegamento con Instagram, NON pubblica nulla
+#   carosello = genera il carosello del giorno scelto e lo PUBBLICA su @postointribuna
+on:
+  workflow_dispatch:
+    inputs:
+      modalita:
+        description: "Cosa fare"
+        type: choice
+        options: [verifica, carosello]
+        default: verifica
+      data:
+        description: "Giorno (AAAA-MM-GG), vuoto = oggi"
+        required: false
+
+permissions:
+  contents: write   # per salvare le immagini nel ramo "immagini", da cui Instagram le scarica
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installa le dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Verifica collegamento Instagram
+        if: inputs.modalita == 'verifica'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
+        run: python -m pit.instagram verifica
+
+      - name: Genera le immagini
+        if: inputs.modalita == 'carosello'
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          DIRITTI_TV_CSV_URL: ${{ vars.DIRITTI_TV_CSV_URL }}
+          DIRITTI_ECCEZIONI_CSV_URL: ${{ vars.DIRITTI_ECCEZIONI_CSV_URL }}
+          DATA_SCELTA: ${{ inputs.data }}
+        run: |
+          python -m playwright install --with-deps chromium
+          DATA="${DATA_SCELTA:-$(TZ=Europe/Rome date +%F)}"
+          echo "DATA=$DATA" >> "$GITHUB_ENV"
+          python -m pit.main --data "$DATA"
+          python -m pit.instagram jpeg "uscita/$DATA"
+
+      - name: Metti online le immagini (ramo "immagini")
+        if: inputs.modalita == 'carosello'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir pubblico && cd pubblico
+          git init -q
+          git config user.name "posto-in-tribuna"
+          git config user.email "actions@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin immagini; then git checkout -q -b immagini FETCH_HEAD; else git checkout -q --orphan immagini; fi
+          mkdir -p "$DATA"
+          cp ../uscita/"$DATA"/*.jpg "$DATA"/
+          git add . && git commit -q -m "Immagini $DATA" && git push -q origin immagini
+          echo "URL_IMMAGINI=https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/immagini/$DATA" >> "$GITHUB_ENV"
+          sleep 20
+
+      - name: Pubblica il carosello
+        if: inputs.modalita == 'carosello'
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ vars.INSTAGRAM_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: |
+          python -m pit.instagram carosello "uscita/$DATA"
+          python -m pit.telegram testo "Carosello del $DATA pubblicato su @postointribuna" || true
