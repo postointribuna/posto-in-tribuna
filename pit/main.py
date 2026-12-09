@@ -89,7 +89,10 @@ def scegli_storia(eventi: list[Evento], giorno: date) -> list[Evento]:
 
 def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
     """Prepara tutti i contenuti del giorno nella cartella e restituisce il piano (None se non ci sono eventi)."""
-    eventi = riassumi(diritti.applica(raccogli(giorno, demo), giorno), giorno)
+    tutti = riassumi(diritti.applica(raccogli(giorno, demo), giorno), giorno)
+    # Mai "da verificare" sulla pagina: gli eventi senza piattaforma certa restano fuori e finiscono negli avvisi
+    eventi = [e for e in tutti if e.piattaforme]
+    esclusi = [e for e in tutti if not e.piattaforme]
     if not eventi:
         print(f"Nessun evento per il {giorno}: niente da pubblicare.")
         return None
@@ -122,8 +125,8 @@ def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
         piano["storie"].append({"video": storia.name, "immagine": storia.with_suffix(".png").name,
                                 "pubblica_alle": "09:15"})
 
-    piano["avvisi"] = [f"{e.ora} {e.titolo} ({e.competizione}): piattaforma da verificare"
-                       for e in eventi if e.senza_piattaforma]
+    piano["avvisi"] = [f"{e.ora} {e.titolo} ({e.competizione}): non pubblicato, manca chi lo trasmette"
+                       for e in esclusi]
     (cartella / "didascalia.txt").write_text(didascalia(gruppi, giorno), encoding="utf-8")
     (cartella / "piano.json").write_text(json.dumps(piano, ensure_ascii=False, indent=2), encoding="utf-8")
 

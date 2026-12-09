@@ -32,7 +32,7 @@ def genera_settimana(lunedi: date, cartella: Path) -> dict | None:
     tutti = []
     for i in range(7):
         g = lunedi + timedelta(days=i)
-        eventi = riassumi(diritti.applica(raccogli(g, demo=False), g), g)
+        eventi = [e for e in riassumi(diritti.applica(raccogli(g, demo=False), g), g) if e.piattaforme]
         if eventi:
             giorni.append((g, scegli(eventi, g)))
             tutti += eventi
