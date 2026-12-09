@@ -40,3 +40,12 @@ def eventi_del_giorno(giorno: date, demo: bool = False) -> list[Evento]:
                 )
             )
     return eventi
+
+
+def data_demo() -> date:
+    """Il primo giorno che compare nei calendari di esempio (usato da --demo senza --data)."""
+    giorni = []
+    for file in CARTELLA.glob("esempio*.yaml"):
+        for e in (yaml.safe_load(file.read_text(encoding="utf-8")) or {}).get("eventi", []):
+            giorni.append(datetime.strptime(str(e["inizio"]), "%Y-%m-%d %H:%M").date())
+    return min(giorni)

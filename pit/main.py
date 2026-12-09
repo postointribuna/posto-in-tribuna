@@ -74,7 +74,12 @@ def main() -> None:
     parser.add_argument("--uscita", default="uscita", help="cartella dei risultati")
     args = parser.parse_args()
 
-    giorno = date.fromisoformat(args.data) if args.data else datetime.now(FUSO).date()
+    if args.data:
+        giorno = date.fromisoformat(args.data)
+    elif args.demo:
+        giorno = calendari_manuali.data_demo()  # l'esempio ha una data fissa
+    else:
+        giorno = datetime.now(FUSO).date()
     cartella = Path(args.uscita) / giorno.isoformat()
 
     eventi = diritti.applica(raccogli(giorno, args.demo), giorno)
