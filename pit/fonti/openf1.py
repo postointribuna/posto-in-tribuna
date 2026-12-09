@@ -18,6 +18,8 @@ def eventi_del_giorno(giorno: date) -> list[Evento]:
     # OpenF1 vuole i filtri scritti così nell'indirizzo: date_start>=...&date_start<...
     prima, dopo = giorno - timedelta(days=1), giorno + timedelta(days=1)
     risposta = requests.get(f"{URL}?date_start>={prima.isoformat()}&date_start<{dopo.isoformat()}", timeout=30)
+    if risposta.status_code == 404:  # OpenF1 risponde 404 quando non ci sono sessioni (es. in inverno)
+        return []
     risposta.raise_for_status()
     eventi = []
     for s in risposta.json():
