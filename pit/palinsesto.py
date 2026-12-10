@@ -99,7 +99,8 @@ def scrivi(cartella: Path, adesso: datetime) -> None:
         if g.weekday() == 0:
             aggiungi(conf["ora_settimanale"], "Post «La settimana in TV»", stato.get("settimanale"))
         if piano or not stato.get("vuoto"):
-            aggiungi(conf["ora_carosello"], "Carosello del giorno + storia animata", stato.get("carosello"),
+            aggiungi(conf["ora_carosello"], "Carosello del giorno", stato.get("carosello"), "blocca_carosello")
+            aggiungi(conf.get("ora_storia", conf["ora_carosello"]), "Storia animata del mattino", stato.get("storia"),
                      "blocca_carosello")
         for p in piano.get("post_singoli", []):
             from pit.grafica import nome_sport

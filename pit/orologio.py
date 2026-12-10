@@ -4,7 +4,8 @@
 - dal giorno di inizio (config/pubblicazione.yaml):
   07:00  genera i contenuti del giorno e manda l'anteprima su Telegram con i tasti
   08:00  (solo lunedì) post "La settimana in TV"
-  09:15  carosello + storia animata del mattino (o prima, se premi "Pubblica ora")
+  09:15  carosello del giorno (o prima, se premi "Pubblica ora")
+  10:00  storia animata del mattino
   durante il giorno: i post singoli all'orario scritto nel piano
 - tasti Telegram: Pubblica ora / Blocca carosello / Blocca tutto oggi / Annulla blocchi
 - controllo del token Instagram una volta al giorno
@@ -196,8 +197,10 @@ class Orologio:
         if not stato.get("carosello") and not bloccato_tutto and not stato.get("blocca_carosello") \
                 and (self._è_ora(CONF["ora_carosello"]) or stato.get("pubblica_ora")):
             self._esegui(stato, "carosello", lambda: self._pubblica_carosello(piano))
-            if stato.get("carosello") == "pubblicato" and not stato.get("storia"):
-                self._esegui(stato, "storia", lambda: self._pubblica_storia(piano))
+        if stato.get("carosello") == "pubblicato" and not stato.get("storia") and not bloccato_tutto \
+                and not stato.get("blocca_carosello") \
+                and (self._è_ora(CONF.get("ora_storia", CONF["ora_carosello"])) or stato.get("pubblica_ora")):
+            self._esegui(stato, "storia", lambda: self._pubblica_storia(piano))
 
         # 5. post singoli
         post = stato.setdefault("post", {})

@@ -63,7 +63,7 @@ Le immagini si scaricano dal riquadro "Artifacts" in fondo all'esecuzione.
 - **Orologio** (`.github/workflows/orologio.yml`): gira ogni 15 minuti dalle 6 alle 22 (ora italiana).
   - verso le 07:00 prepara il carosello e manda l'anteprima su Telegram con i tasti
     *Pubblica ora*, *Blocca carosello*, *Blocca tutto oggi*, *Annulla blocchi*;
-  - alle 09:15 pubblica il carosello e la storia animata, se non è bloccato;
+  - alle 09:15 pubblica il carosello e alle 10:00 la storia animata, se non sono bloccati;
   - i post singoli escono all'orario indicato, se non è stato premuto *Blocca tutto oggi*;
   - il lunedì alle 08:00 pubblica il post della settimana;
   - ogni giorno controlla la scadenza del token Instagram e avvisa su Telegram.
