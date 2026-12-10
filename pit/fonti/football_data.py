@@ -17,6 +17,7 @@ COMPETIZIONI = {
     "PL": ("Premier League", 1),
     "PD": ("LaLiga", 1),
     "BL1": ("Bundesliga", 1),
+    "CL": ("Champions League", 2),
 }
 
 
