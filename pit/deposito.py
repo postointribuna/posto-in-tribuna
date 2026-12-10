@@ -63,7 +63,13 @@ class Deposito:
         _git(self.cartella, "commit", "-q", "-m", messaggio, controlla=False)
         _git(self.cartella, "branch", "-D", RAMO, controlla=False)
         _git(self.cartella, "branch", "-m", RAMO)
-        _git(self.cartella, "push", "-q", "-f", "origin", RAMO)
+        for tentativo in range(4):  # la rete o GitHub a volte rifiutano per un attimo: riprova
+            esito = _git(self.cartella, "push", "-q", "-f", "origin", RAMO, controlla=False)
+            if esito.returncode == 0:
+                return
+            print(f"Push non riuscito (tentativo {tentativo + 1}): {esito.stderr.strip()[-300:]}")
+            time.sleep(10 * (tentativo + 1))
+        raise RuntimeError(f"Salvataggio sul ramo {RAMO} non riuscito: {esito.stderr.strip()[-300:]}")
 
     # --- indirizzi pubblici ---
     def url(self, percorso: str) -> str:
