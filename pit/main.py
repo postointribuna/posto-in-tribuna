@@ -14,12 +14,15 @@ import json
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+import yaml
+
 from pit import diritti, grafica
 from pit.riassunto import riassumi
 from pit.fonti import calendari_manuali, football_data, openf1
 from pit.modelli import FUSO, Evento
 from pit.ordinamento import SPORT, chiave_sport, raggruppa
 
+CONF_PUBBLICAZIONE = yaml.safe_load((Path(__file__).resolve().parents[1] / "config" / "pubblicazione.yaml").read_text(encoding="utf-8"))
 MAX_POST_SINGOLI = 5
 ANTICIPO_POST_SINGOLO = timedelta(minutes=90)
 ORA_MINIMA_POST = 8  # nessun post singolo prima delle 8:00
@@ -123,7 +126,7 @@ def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
 
         storia = grafica.storia_mattino(f, scegli_storia(eventi, giorno), giorno, cartella)
         piano["storie"].append({"video": storia.name, "immagine": storia.with_suffix(".png").name,
-                                "pubblica_alle": "09:15"})
+                                "pubblica_alle": CONF_PUBBLICAZIONE.get("ora_storia", "10:00")})
 
     piano["avvisi"] = [f"{e.ora} {e.titolo} ({e.competizione}): non pubblicato, manca chi lo trasmette"
                        for e in esclusi]

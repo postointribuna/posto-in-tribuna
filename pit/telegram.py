@@ -120,7 +120,7 @@ def anteprima(cartella: Path, con_tasti: bool = False) -> None:
         righe += ["", "Esclusi perché manca chi li trasmette (aggiungili alla tabella diritti):"] + [f"• {a}" for a in piano["avvisi"]]
     dati = {"chat_id": cid}
     if con_tasti:
-        righe += ["", "Il carosello esce alle 9:15. Puoi pubblicarlo subito o bloccarlo con i tasti qui sotto.",
+        righe += ["", "Il carosello esce alle 9:15 e la storia alle 10:00. Puoi pubblicarli subito o bloccarli con i tasti qui sotto.",
                   "Dopo il tocco, entro 2-3 minuti la conferma compare in fondo a questo messaggio."]
         dati["reply_markup"] = tastiera(piano["giorno"])
     else:
