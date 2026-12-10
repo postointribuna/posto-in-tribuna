@@ -67,7 +67,8 @@ def anteprima_promo(video: Path, id_promo: str, quando: str) -> None:
     tasti = json.dumps({"inline_keyboard": [[{"text": t, "callback_data": f"pit|{id_promo}|{a}"} for t, a in riga]
                                             for riga in TASTI_PROMO]})
     didascalia = (f"Storia promozionale ({id_promo}), prevista alle {quando}.\n"
-                  "Esce solo se premi «Approva e pubblica» (il programma legge i tasti ogni 15 minuti).")
+                  "Esce solo se premi «Approva e pubblica».\n"
+                  "Dopo il tocco, entro 2-3 minuti la conferma compare qui sotto.")
     _chiama("sendVideo", {"chat_id": cid, "caption": didascalia, "reply_markup": tasti, "supports_streaming": "true"},
             {"video": (video.name, video.read_bytes(), "video/mp4")})
 
@@ -111,8 +112,8 @@ def anteprima(cartella: Path, con_tasti: bool = False) -> None:
         righe += ["", "Esclusi perché manca chi li trasmette (aggiungili alla tabella diritti):"] + [f"• {a}" for a in piano["avvisi"]]
     dati = {"chat_id": cid}
     if con_tasti:
-        righe += ["", "Il carosello esce alle 9:15. Puoi pubblicarlo subito o bloccarlo con i tasti qui sotto",
-                  "(il programma li legge ogni 15 minuti)."]
+        righe += ["", "Il carosello esce alle 9:15. Puoi pubblicarlo subito o bloccarlo con i tasti qui sotto.",
+                  "Dopo il tocco, entro 2-3 minuti la conferma compare in fondo a questo messaggio."]
         dati["reply_markup"] = tastiera(piano["giorno"])
     else:
         righe += ["", "Anteprima di prova: niente viene pubblicato."]
