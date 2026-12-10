@@ -1,0 +1,35 @@
+name: Avviso Telegram (richiesta da approvare)
+
+# Quando si apre una richiesta di modifica (pull request), manda su Telegram
+# il titolo e il link per approvarla, così non resta dimenticata.
+# Usa il segreto TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID (variabile o segreto).
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  avviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Manda il messaggio
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
+          TITOLO: ${{ github.event.pull_request.title }}
+          LINK: ${{ github.event.pull_request.html_url }}
+          NUMERO: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then
+            echo "Telegram non configurato: servono TELEGRAM_BOT_TOKEN (segreto) e TELEGRAM_CHAT_ID."
+            exit 0
+          fi
+          TESTO=$(printf '📺 Posto in Tribuna: richiesta da approvare\n\n%s (#%s)\n\nApri, controlla e tocca «Merge pull request»:\n%s' "$TITOLO" "$NUMERO" "$LINK")
+          curl -sS -f -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" \
+            --data-urlencode "text=${TESTO}" \
+            --data-urlencode "disable_web_page_preview=true" > /dev/null
+          echo "Avviso inviato."
