@@ -76,3 +76,8 @@ Le immagini si scaricano dal riquadro "Artifacts" in fondo all'esecuzione.
 Da telefono: scheda **Issues → New issue → Nuovo sport o competizione**. Il controllo
 settimanale della domenica sera legge le richieste aperte, aggiunge lo sport
 (colore, hashtag, filigrana, diritti TV, calendario) e apre una pull request da approvare.
+
+## Web app
+
+https://postointribuna.github.io/posto-in-tribuna/app/ — da aprire sul telefono e aggiungere alla schermata Home.
+File in `web/app/`; i dati dei prossimi 7 giorni (`app/dati.json`) li scrive l'orologio una volta al giorno (`pit/app.py`).
