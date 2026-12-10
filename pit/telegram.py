@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -23,7 +24,14 @@ API = "https://api.telegram.org/bot{token}/{metodo}"
 
 def _chiama(metodo: str, dati: dict | None = None, file: dict | None = None) -> dict:
     token = os.environ["TELEGRAM_BOT_TOKEN"]
-    r = requests.post(API.format(token=token, metodo=metodo), data=dati, files=file, timeout=60)
+    for tentativo in range(4):  # la rete a volte cade per un attimo: riprova prima di arrendersi
+        try:
+            r = requests.post(API.format(token=token, metodo=metodo), data=dati, files=file, timeout=60)
+            break
+        except requests.RequestException:
+            if tentativo == 3:
+                raise
+            time.sleep(5 * (tentativo + 1))
     risposta = r.json()
     if not risposta.get("ok"):
         raise RuntimeError(f"Telegram {metodo}: {risposta.get('description')}")
