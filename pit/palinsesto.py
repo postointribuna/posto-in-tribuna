@@ -104,7 +104,8 @@ def scrivi(cartella: Path, adesso: datetime) -> None:
                      "blocca_carosello")
         for p in piano.get("post_singoli", []):
             from pit.grafica import nome_sport
-            aggiungi(p["pubblica_alle"], f"Post singolo · {nome_sport(p['sport'])}", stato.get("post", {}).get(p["file"]))
+            tipo = "Curiosità" if p.get("tipo") == "curiosita" else "Post singolo"
+            aggiungi(p["pubblica_alle"], f"{tipo} · {nome_sport(p['sport'])}", stato.get("post", {}).get(p["file"]))
         if not piano and g >= oggi:
             uscite.append((datetime(g.year, g.month, g.day, 7, 0, tzinfo=FUSO),
                            _riga(conf["ora_anteprima"], "Preparazione contenuti e anteprima su Telegram",

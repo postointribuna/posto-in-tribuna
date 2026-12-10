@@ -181,3 +181,15 @@ def storia_promo(f: Fotografo, tipo: str, cartella: Path, nome: str) -> Path:
         if svg and info.get("filigrana") not in [i["nome"] for i in icone]:
             icone.append({"nome": info.get("filigrana"), "svg": svg, "colore": info["colore"]})
     return f.registra("promo.html", {"tipo": tipo, "icone": icone[:12]}, STORIA, cartella / f"{nome}.mp4")
+
+
+ETICHETTE_CURIOSITA = {"regola": "Come funziona", "storia": "Leggende", "oggi": "Protagonisti",
+                       "record": "Record", "losapevi": "Lo sapevi?"}
+
+
+def post_curiosita(f: Fotografo, c: dict, cartella: Path) -> Path:
+    sport = c["sport"]
+    dati = {"colore": colore(sport), "tinta": tinta(colore(sport)), "filigrana": filigrana(sport),
+            "nome_sport": nome_sport(sport), "etichetta": ETICHETTE_CURIOSITA.get(c.get("tipo"), "Curiosità"),
+            "titolo": c["titolo"], "testo": c["testo"]}
+    return f.scatta("curiosita.html", dati, POST, cartella / f"curiosita_{sport}.png")

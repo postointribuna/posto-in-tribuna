@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from pit import diritti, grafica
+from pit import curiosita, diritti, grafica
 from pit.riassunto import riassumi
 from pit.fonti import calendari_manuali, football_data, openf1
 from pit.modelli import FUSO, Evento
@@ -122,6 +122,16 @@ def genera(giorno: date, cartella: Path, demo: bool = False) -> dict | None:
                      + "\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n"
                      + " ".join(hashtag([sport])))
             piano["post_singoli"].append({"file": file.name, "sport": sport, "pubblica_alle": orario.strftime("%H:%M"),
+                                          "didascalia": testo})
+
+        c = curiosita.del_giorno(giorno)
+        if c and c.get("sport") in SPORT:
+            file = grafica.post_curiosita(f, c, cartella)
+            testo = (f"{c['titolo']}\n\n{c['testo']}\n\n"
+                     "Gli orari di tutti gli sport in TV ogni mattina su @postointribuna\n"
+                     + " ".join(hashtag([c["sport"]])))
+            piano["post_singoli"].append({"file": file.name, "sport": c["sport"], "tipo": "curiosita",
+                                          "pubblica_alle": CONF_PUBBLICAZIONE.get("ora_curiosita", "13:00"),
                                           "didascalia": testo})
 
         storia = grafica.storia_mattino(f, scegli_storia(eventi, giorno), giorno, cartella)

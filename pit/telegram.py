@@ -115,7 +115,8 @@ def anteprima(cartella: Path, con_tasti: bool = False) -> None:
         righe.append("Post singoli previsti:")
         from pit.grafica import nome_sport
         for p in sorted(piano["post_singoli"], key=lambda p: p["pubblica_alle"]):
-            righe.append(f"• {p['pubblica_alle']} {nome_sport(p['sport'])}")
+            tipo = "curiosità " if p.get("tipo") == "curiosita" else ""
+            righe.append(f"• {p['pubblica_alle']} {tipo}{nome_sport(p['sport'])}")
     if piano["avvisi"]:
         righe += ["", "Esclusi perché manca chi li trasmette (aggiungili alla tabella diritti):"] + [f"• {a}" for a in piano["avvisi"]]
     dati = {"chat_id": cid}
