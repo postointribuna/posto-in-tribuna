@@ -1,0 +1,23 @@
+# Curiosità sugli sport: una al giorno alle 13:00 (vedi pit/curiosita.py).
+# Le voci passate restano qui: servono a non ripetere argomenti.
+- data: "2026-12-11"
+  sport: biathlon
+  tipo: regola
+  argomento: giro di penalità
+  titolo: "Perché i biatleti fanno un giro in più?"
+  testo: "Ogni bersaglio mancato al poligono si paga. Nella sprint, nell'inseguimento, nella mass start e nelle staffette l'atleta deve percorrere un anello di penalità di 150 metri, che costa circa 20-25 secondi. Nell'individuale, la gara più lunga, ogni errore aggiunge invece un minuto al tempo finale."
+  fonte: https://www.biathlonworld.com/
+- data: "2026-12-12"
+  sport: sci_alpino
+  tipo: record
+  argomento: Mikaela Shiffrin
+  titolo: "Quota 100: il record di Mikaela Shiffrin"
+  testo: "Il 23 febbraio 2025, sulle nevi di Sestriere, la statunitense Mikaela Shiffrin ha vinto la sua centesima gara di Coppa del Mondo. Nessuno, uomo o donna, era mai arrivato a tre cifre: il primato precedente era dello svedese Ingemar Stenmark, fermo a 86 vittorie dal 1989."
+  fonte: https://www.fis-ski.com/
+- data: "2026-12-13"
+  sport: basket
+  tipo: losapevi
+  argomento: invenzione del basket
+  titolo: "Il basket è nato con due cesti di pesche"
+  testo: "Nel dicembre 1891, a Springfield (Massachusetts), l'insegnante di educazione fisica James Naismith cercava un gioco da fare al chiuso durante l'inverno. Appese due cesti per le pesche alla balconata della palestra e scrisse 13 regole. Il fondo dei cesti era chiuso: dopo ogni canestro qualcuno doveva recuperare il pallone."
+  fonte: https://www.britannica.com/biography/James-Naismith
