@@ -155,7 +155,12 @@ class Orologio:
 
         # 2. tasti premuti su Telegram
         gestiti = set(stato.get("tasti_gestiti", []))
-        for id_tasto, azione in telegram.leggi_tasti(self.oggi.isoformat()):
+        try:
+            premuti = telegram.leggi_tasti(self.oggi.isoformat())
+        except Exception as errore:  # Telegram irraggiungibile: si leggono al prossimo giro, si pubblica lo stesso
+            print(f"Tasti non letti: {errore}")
+            premuti = []
+        for id_tasto, azione in premuti:
             if id_tasto in gestiti:
                 continue
             gestiti.add(id_tasto)
