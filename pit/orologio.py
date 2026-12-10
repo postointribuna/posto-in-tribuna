@@ -99,9 +99,7 @@ class Orologio:
                 if fase != "in_attesa":
                     stato[p["id"]] = fase
                     cambiato = True
-                    _avvisa(f"Storia promo {p['id']}: " + ("approvata, esce alle " + quando.strftime("%H:%M")
-                            if fase == "approvata" and self.adesso < quando else
-                            "approvata, esce adesso." if fase == "approvata" else "scartata, non esce."))
+                    # la conferma del tocco la scrive pit.tasti nel messaggio del video
             if fase == "approvata" and self.adesso >= quando:
                 stato[p["id"]] = "in_corso"
                 self.dep.scrivi_stato("promo/stato.json", stato)
@@ -154,17 +152,17 @@ class Orologio:
             if azione == "pubblica":
                 stato["pubblica_ora"] = True
                 stato.pop("blocca_carosello", None)
-                _avvisa("Ricevuto: il carosello esce subito (entro pochi minuti).")
+                pass  # la conferma la scrive pit.tasti nel messaggio
             elif azione == "blocca":
                 stato["blocca_carosello"] = True
-                _avvisa("Ricevuto: carosello di oggi bloccato.")
+                pass
             elif azione == "blocca_tutto":
                 stato["blocca_tutto"] = True
-                _avvisa("Ricevuto: oggi non esce più niente.")
+                pass
             elif azione == "sblocca":
                 stato.pop("blocca_carosello", None)
                 stato.pop("blocca_tutto", None)
-                _avvisa("Ricevuto: blocchi annullati, la pubblicazione riprende.")
+                pass
         stato["tasti_gestiti"] = sorted(gestiti)
         self.dep.scrivi_stato(self.nome_stato, stato)
         if stato.get("vuoto") or not piano_file.exists():

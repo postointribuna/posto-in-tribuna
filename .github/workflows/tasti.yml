@@ -1,0 +1,41 @@
+name: Tasti Telegram (risposta rapida)
+
+# Avviato ogni 2 minuti da cron-job.org. Conferma su Telegram i tasti appena premuti e avvia l'orologio:
+# subito se è stato premuto un tasto, altrimenti ogni 15 minuti circa.
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write    # per avviare l'orologio
+  contents: read
+
+concurrency:
+  group: tasti
+  cancel-in-progress: false
+
+jobs:
+  tasti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ricorda l'ultimo tasto letto
+        uses: actions/cache/restore@v4
+        with:
+          path: .tasti
+          key: tasti-${{ github.run_id }}
+          restore-keys: tasti-
+      - name: Installa requests
+        run: pip install -q requests pyyaml
+      - name: Tasti
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: python -m pit.tasti
+      - name: Salva l'ultimo tasto letto
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .tasti
+          key: tasti-${{ github.run_id }}
