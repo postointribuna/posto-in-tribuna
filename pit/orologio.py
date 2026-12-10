@@ -21,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from pit import grafica, instagram, palinsesto, telegram
+from pit import app, grafica, instagram, palinsesto, telegram
 from pit.deposito import Deposito
 from pit.modelli import FUSO
 
@@ -52,8 +52,9 @@ class Orologio:
         self.nome_stato = f"{self.oggi.isoformat()}/stato.json"
 
     def _salva(self, messaggio: str) -> None:
-        try:  # la pagina "Palinsesto" non deve mai bloccare la pubblicazione
+        try:  # pagina "Palinsesto" e web app non devono mai bloccare la pubblicazione
             palinsesto.scrivi(self.dep.cartella, datetime.now(FUSO))
+            app.copia_statici(self.dep.cartella / "app")
         except Exception:
             traceback.print_exc()
         self.dep.salva(messaggio, self.oggi)
@@ -117,6 +118,15 @@ class Orologio:
         if cambiato:
             self.dep.scrivi_stato("promo/stato.json", stato)
             self._salva("Stato storie promo")
+
+    # ------------------------------------------------------------------ web app
+    def web_app(self) -> None:
+        """Dati della web app per oggi e i prossimi 6 giorni: una volta al giorno, dalle 6."""
+        cartella = self.dep.cartella / "app"
+        if self.adesso.hour < 6 or not app.da_aggiornare(cartella, self.oggi):
+            return
+        quanti = app.scrivi_dati(cartella, self.oggi)
+        self._salva(f"Web app: {quanti} eventi nei prossimi 7 giorni")
 
     # ------------------------------------------------------------------ giornata
     def giornata(self) -> None:
@@ -257,7 +267,7 @@ def main() -> None:
     o = Orologio()
     o.dep.apri()
     print(f"Orologio: {o.adesso:%Y-%m-%d %H:%M}")
-    for passo in (o.storie_promo, o.giornata):
+    for passo in (o.storie_promo, o.giornata, o.web_app):
         try:
             passo()
         except Exception as errore:  # un errore in un passo non deve fermare gli altri
