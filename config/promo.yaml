@@ -1,6 +1,6 @@
 # Storie promozionali da pubblicare in automatico (ora italiana).
 # tipo: lancio | orario | venerdi | calcio (testi in templates/promo.html)
-# Ognuna arriva prima su Telegram (fino a 3 ore prima) ed esce solo se premi «Approva e pubblica».
+# Ognuna esce da sola all'orario previsto. L'anteprima arriva su Telegram 3 ore prima con il tasto «Blocca questa storia».
 # Per aggiungerne una: nuova riga con id unico, data e ora, tipo.
 storie:
   - {id: promo-1, quando: "2026-12-09 15:00", tipo: lancio}

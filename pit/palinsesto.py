@@ -47,11 +47,13 @@ def _stato(valore) -> tuple[str, str]:
     if v.startswith("saltato"):
         return "Saltato", "ko"
     return {
-        "in_attesa": ("Da approvare su Telegram", "attesa"),
-        "approvata": ("Approvata", "attesa"),
+        "pronta": ("In programma", "prog"),
+        "bloccata": ("Bloccata", "spento"),
+        "in_attesa": ("In programma", "prog"),
+        "approvata": ("In programma", "prog"),
         "in_corso": ("In pubblicazione", "attesa"),
         "scartata": ("Scartata", "spento"),
-        "scaduta": ("Non approvata", "spento"),
+        "scaduta": ("Non uscita", "spento"),
     }.get(v, ("In programma", "prog"))
 
 
