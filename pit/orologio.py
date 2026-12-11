@@ -4,10 +4,10 @@
 - dal giorno di inizio (config/pubblicazione.yaml):
   07:00  genera i contenuti del giorno e manda l'anteprima su Telegram con i tasti
   08:00  (solo lunedì) post "La settimana in TV"
-  09:15  carosello del giorno (o prima, se premi "Pubblica ora")
+  09:15  carosello del giorno
   10:00  storia animata del mattino
   durante il giorno: i post singoli all'orario scritto nel piano
-- tasti Telegram: Pubblica ora / Blocca carosello / Blocca tutto oggi / Annulla blocchi
+- tasti Telegram: Blocca tutto oggi / Annulla blocco (storie promo: Blocca questa storia / Annulla blocco)
 - controllo del token Instagram una volta al giorno
 - pulizia delle immagini più vecchie di una settimana
 Ogni azione viene segnata nello stato (ramo "immagini") prima di passare alla successiva,
@@ -65,7 +65,11 @@ class Orologio:
 
     # ------------------------------------------------------------------ storie promo
     def storie_promo(self) -> None:
-        """Ogni storia promo: anteprima su Telegram fino a 3 ore prima, esce all'orario solo se approvata."""
+        """Ogni storia promo esce da sola all'orario previsto. Su Telegram arriva l'anteprima 3 ore prima,
+        con il tasto «Blocca questa storia»: si pubblica solo se non è bloccata.
+
+        Il blocco si ricalcola ogni volta dai tasti premuti (Telegram li conserva 24 ore): l'ultimo tocco
+        vale, anche se un salvataggio precedente non è riuscito."""
         stato = self.dep.leggi_stato("promo/stato.json")
         cambiato = False
         for p in PROMO:
@@ -76,33 +80,39 @@ class Orologio:
             if not (quando - timedelta(hours=3) <= self.adesso):
                 continue
             if self.adesso > quando + timedelta(hours=6):
-                if fase == "in_attesa":
+                if fase in ("pronta", "in_attesa", "approvata"):
                     stato[p["id"]] = "scaduta"
                     cambiato = True
-                    _avvisa(f"Storia promo {p['id']} non approvata in tempo: non esce.")
+                    _avvisa(f"Storia promo {p['id']} non pubblicata: orario passato da oltre 6 ore.")
                 continue
             cartella = self.dep.cartella / "promo"
             video = cartella / f"{p['id']}.mp4"
-            if fase is None:  # prepara e chiedi l'approvazione
+            if fase is None:  # prepara e manda l'anteprima con il tasto di blocco
                 with grafica.Fotografo() as f:
                     video = grafica.storia_promo(f, p["tipo"], cartella, p["id"])
                 instagram.converti_jpeg(cartella)
-                stato[p["id"]] = "in_attesa"
+                stato[p["id"]] = fase = "pronta"
                 self.dep.scrivi_stato("promo/stato.json", stato)
                 self._salva(f"Storia promo {p['id']}")
                 telegram.anteprima_promo(video, p["id"], quando.strftime("%H:%M"))
-                fase = "in_attesa"
-            if fase == "in_attesa":
-                for _, azione in telegram.leggi_tasti(p["id"]):
-                    if azione == "approva":
-                        fase = "approvata"
-                    elif azione == "scarta":
-                        fase = "scartata"
-                if fase != "in_attesa":
-                    stato[p["id"]] = fase
-                    cambiato = True
-                    # la conferma del tocco la scrive pit.tasti nel messaggio del video
-            if fase == "approvata" and self.adesso >= quando:
+            # tasti: l'ultimo tocco decide (anche i vecchi «Approva» / «Scarta»)
+            try:
+                premuti = telegram.leggi_tasti(p["id"])
+            except Exception as errore:  # Telegram irraggiungibile: vale lo stato salvato
+                print(f"Tasti non letti: {errore}")
+                premuti = []
+            nuova = fase
+            for _, azione in premuti:
+                if azione in ("blocca", "scarta"):
+                    nuova = "bloccata"
+                elif azione in ("sblocca", "approva"):
+                    nuova = "pronta"
+            if nuova in ("in_attesa", "approvata"):  # stati del vecchio sistema ad approvazione
+                nuova = "pronta"
+            if nuova != fase:
+                stato[p["id"]] = fase = nuova
+                cambiato = True
+            if fase == "pronta" and self.adesso >= quando:
                 stato[p["id"]] = "in_corso"
                 self.dep.scrivi_stato("promo/stato.json", stato)
                 self._salva(f"Pubblico storia promo {p['id']}")

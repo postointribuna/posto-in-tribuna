@@ -56,7 +56,7 @@ def testo(messaggio: str) -> None:
         _chiama("sendMessage", {"chat_id": cid, "text": messaggio, "disable_web_page_preview": "true"})
 
 
-TASTI = [("Pubblica ora", "pubblica"), ("Blocca carosello", "blocca")], [("Blocca tutto oggi", "blocca_tutto"), ("Annulla blocchi", "sblocca")]
+TASTI = [[("Blocca tutto oggi", "blocca_tutto"), ("Annulla blocco", "sblocca")]]
 
 
 def tastiera(giorno: str) -> str:
@@ -64,18 +64,18 @@ def tastiera(giorno: str) -> str:
                                            for riga in TASTI]})
 
 
-TASTI_PROMO = [[("Approva e pubblica", "approva"), ("Scarta", "scarta")]]
+TASTI_PROMO = [[("Blocca questa storia", "blocca"), ("Annulla blocco", "sblocca")]]
 
 
 def anteprima_promo(video: Path, id_promo: str, quando: str) -> None:
-    """Manda il video della storia promozionale con i tasti per approvarla o scartarla."""
+    """Manda il video della storia promozionale con il tasto per bloccarla."""
     cid = chat_id()
     if not cid:
         return
     tasti = json.dumps({"inline_keyboard": [[{"text": t, "callback_data": f"pit|{id_promo}|{a}"} for t, a in riga]
                                             for riga in TASTI_PROMO]})
     didascalia = (f"Storia promozionale ({id_promo}), prevista alle {quando}.\n"
-                  "Esce solo se premi «Approva e pubblica».\n"
+                  "Esce da sola all'orario previsto. Se non vuoi che esca, premi «Blocca questa storia».\n"
                   "Dopo il tocco, entro 2-3 minuti la conferma compare qui sotto.")
     _chiama("sendVideo", {"chat_id": cid, "caption": didascalia, "reply_markup": tasti, "supports_streaming": "true"},
             {"video": (video.name, video.read_bytes(), "video/mp4")})
@@ -121,7 +121,7 @@ def anteprima(cartella: Path, con_tasti: bool = False) -> None:
         righe += ["", "Esclusi perché manca chi li trasmette (aggiungili alla tabella diritti):"] + [f"• {a}" for a in piano["avvisi"]]
     dati = {"chat_id": cid}
     if con_tasti:
-        righe += ["", "Il carosello esce alle 9:15 e la storia alle 10:00. Puoi pubblicarli subito o bloccarli con i tasti qui sotto.",
+        righe += ["", "Tutto esce da solo agli orari previsti. Se qualcosa non va, premi «Blocca tutto oggi»: oggi non esce più niente finché non premi «Annulla blocco».",
                   "Dopo il tocco, entro 2-3 minuti la conferma compare in fondo a questo messaggio."]
         dati["reply_markup"] = tastiera(piano["giorno"])
     else:

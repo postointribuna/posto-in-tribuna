@@ -1,8 +1,8 @@
 """Risposta rapida ai tasti di Telegram (gira ogni 2 minuti, avviato da cron-job.org).
 
 Per ogni tasto premuto da quando ha controllato l'ultima volta:
-  1. scrive la conferma direttamente nel messaggio su Telegram ("✅ 07:12 ricevuto «Blocca carosello»: ...");
-  2. avvia subito l'orologio, che applica la scelta (pubblica, blocca, approva...).
+  1. scrive la conferma direttamente nel messaggio su Telegram ("✅ 07:12 ricevuto «Blocca tutto oggi»: ...");
+  2. avvia subito l'orologio, che applica la scelta (blocca, annulla blocco).
 Inoltre avvia l'orologio ogni 15 minuti, così basta un solo timer su cron-job.org.
 
 Ricorda l'ultimo tasto letto nel file .tasti/stato.json (conservato tra un giro e l'altro dalla cache di GitHub).
@@ -23,12 +23,17 @@ STATO = Path(".tasti/stato.json")
 OGNI = timedelta(minutes=14)  # l'orologio "normale" ogni 15 minuti circa
 
 ETICHETTE = {
+    "blocca_tutto": ("Blocca tutto oggi", "oggi non esce più niente"),
+    "sblocca": ("Annulla blocco", "la pubblicazione riprende normalmente"),
+    # tasti dei messaggi vecchi, ancora validi
     "pubblica": ("Pubblica ora", "il carosello esce entro pochi minuti"),
     "blocca": ("Blocca carosello", "il carosello di oggi non esce"),
-    "blocca_tutto": ("Blocca tutto oggi", "oggi non esce più niente"),
-    "sblocca": ("Annulla blocchi", "la pubblicazione riprende normalmente"),
-    "approva": ("Approva e pubblica", "la storia esce all'orario previsto (subito, se è già passato)"),
+    "approva": ("Approva e pubblica", "la storia esce all'orario previsto"),
     "scarta": ("Scarta", "la storia non esce"),
+}
+ETICHETTE_PROMO = {
+    "blocca": ("Blocca questa storia", "la storia non esce"),
+    "sblocca": ("Annulla blocco", "la storia esce all'orario previsto (subito, se è già passato)"),
 }
 
 
@@ -39,7 +44,7 @@ def _leggi() -> dict:
         return {}
 
 
-def _conferma(cb: dict, azione: str, adesso: datetime) -> None:
+def _conferma(cb: dict, azione: str, adesso: datetime, promo: bool = False) -> None:
     """Aggiunge una riga di conferma al messaggio dove è stato premuto il tasto, lasciando i tasti."""
     try:  # la notifica a comparsa funziona solo se la risposta arriva in fretta: tentativo
         _chiama("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "✅ Ricevuto"})
@@ -48,7 +53,7 @@ def _conferma(cb: dict, azione: str, adesso: datetime) -> None:
     msg = cb.get("message") or {}
     if not msg:
         return
-    nome, effetto = ETICHETTE.get(azione, (azione, ""))
+    nome, effetto = (ETICHETTE_PROMO if promo and azione in ETICHETTE_PROMO else ETICHETTE).get(azione, (azione, ""))
     riga = f"✅ {adesso:%H:%M} ricevuto «{nome}»: {effetto}."
     dati = {"chat_id": msg["chat"]["id"], "message_id": msg["message_id"]}
     if msg.get("reply_markup"):
@@ -85,10 +90,10 @@ def main(adesso: datetime | None = None) -> None:
             continue
         parti = (cb.get("data") or "").split("|")
         if len(parti) == 3 and parti[0] == "pit":
-            nuovi.append((agg["update_id"], cb, parti[2]))
-    for _, cb, azione in nuovi:
-        _conferma(cb, azione, adesso)
-    stato["ultimo_update"] = max([ultimo] + [u for u, _, _ in nuovi])
+            nuovi.append((agg["update_id"], cb, parti[2], parti[1].startswith("promo")))
+    for _, cb, azione, promo in nuovi:
+        _conferma(cb, azione, adesso, promo)
+    stato["ultimo_update"] = max([ultimo] + [n[0] for n in nuovi])
 
     precedente = stato.get("ultimo_avvio")
     scaduto = not precedente or adesso - datetime.fromisoformat(precedente) >= OGNI
