@@ -49,15 +49,15 @@ sport:
   triathlon: {nome: Triathlon, colore: "#3FC1B0", priorita: 70, filigrana: triathlon, hashtag: ["#triathlon"]}
   ciclismo: {nome: Ciclismo, colore: "#E07BA8", priorita: 80, filigrana: ciclismo, hashtag: ["#ciclismo"]}
   atletica: {nome: Atletica, colore: "#D9A441", priorita: 81, filigrana: atletica, hashtag: ["#atletica"]}
-  nuoto: {nome: Nuoto e tuffi, colore: "#4FB6E0", priorita: 82, filigrana: nuoto, hashtag: ["#nuoto"]}
-  scherma: {nome: Scherma, colore: "#C9C2D6", priorita: 83, filigrana: podio, hashtag: ["#scherma"]}
-  ginnastica: {nome: Ginnastica, colore: "#E39AC6", priorita: 84, filigrana: podio, hashtag: ["#ginnastica"]}
-  sport_combattimento: {nome: "Judo, boxe e lotta", colore: "#D46A6A", priorita: 85, filigrana: podio, hashtag: ["#judo", "#boxe"]}
-  canottaggio_canoa: {nome: Canottaggio e canoa, colore: "#5BB0A6", priorita: 86, filigrana: nuoto, hashtag: ["#canottaggio", "#canoa"]}
-  equitazione: {nome: Equitazione, colore: "#B5946B", priorita: 87, filigrana: podio, hashtag: ["#equitazione"]}
+  nuoto: {nome: Nuoto e tuffi, colore: "#4FB6E0", priorita: 82, filigrana: nuoto, hashtag: ["#nuoto", "#tuffi"]}
+  scherma: {nome: Scherma, colore: "#C9C2D6", priorita: 83, filigrana: scherma, hashtag: ["#scherma"]}
+  ginnastica: {nome: Ginnastica artistica e ritmica, colore: "#E39AC6", priorita: 84, filigrana: ginnastica, hashtag: ["#ginnastica", "#ginnasticaritmica"]}
+  sport_combattimento: {nome: "Judo, karate, pugilato e lotta", colore: "#D46A6A", priorita: 85, filigrana: combattimento, hashtag: ["#judo", "#karate", "#boxe"]}
+  canottaggio_canoa: {nome: "Canottaggio, canoa e kayak", colore: "#5BB0A6", priorita: 86, filigrana: canoa, hashtag: ["#canottaggio", "#canoa", "#kayak"]}
+  equitazione: {nome: Equitazione, colore: "#B5946B", priorita: 87, filigrana: equitazione, hashtag: ["#equitazione", "#saltoostacoli"]}
   golf: {nome: Golf, colore: "#8CC56B", priorita: 88, filigrana: podio, hashtag: ["#golf"], torneo: giri}
   tiro: {nome: "Tiro a segno, a volo e con l'arco", colore: "#C7A86A", priorita: 89, filigrana: biathlon, hashtag: ["#tiroconlarco"]}
-  arrampicata: {nome: Arrampicata, colore: "#C98F5F", priorita: 91, filigrana: podio, hashtag: ["#arrampicata"]}
+  arrampicata: {nome: Arrampicata, colore: "#C98F5F", priorita: 91, filigrana: arrampicata, hashtag: ["#arrampicata"]}
   sport_urbani: {nome: "Surf, skate e BMX", colore: "#5FC7C0", priorita: 92, filigrana: podio, hashtag: ["#surf", "#skateboarding"]}
   padel: {nome: Padel, colore: "#D4C24A", priorita: 92.5, filigrana: padel, hashtag: ["#padel", "#premierpadel"], torneo: incontri}
   racchette: {nome: "Tennistavolo e badminton", colore: "#B9C95A", priorita: 93, filigrana: tennis, hashtag: ["#tennistavolo", "#badminton"], torneo: incontri}
