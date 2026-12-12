@@ -1,0 +1,32 @@
+{
+  "giorno": "2026-12-10",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_biathlon.png",
+    "carosello_03_snowboard_freestyle.png",
+    "carosello_04_basket.png",
+    "carosello_05_tennis.png"
+  ],
+  "post_singoli": [
+    {
+      "file": "post_biathlon.png",
+      "sport": "biathlon",
+      "pubblica_alle": "12:45",
+      "didascalia": "Biathlon oggi in TV · Giovedì 10 dicembre\n\n14:15 Sprint femminile · discovery+\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #biathlon"
+    },
+    {
+      "file": "post_tennis.png",
+      "sport": "tennis",
+      "pubblica_alle": "12:30",
+      "didascalia": "Tennis oggi in TV · Giovedì 10 dicembre\n\n14:00 Next Gen ATP Finals (Reggio Calabria) · SuperTennis\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #tennis"
+    }
+  ],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "09:15"
+    }
+  ],
+  "avvisi": []
+}

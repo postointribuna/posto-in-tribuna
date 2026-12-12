@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #0E0F12; }
+.tela { width: 1080px; height: 1350px; position: relative; z-index: 0; overflow: hidden;
+  display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #EDE6D6; }
+.filigrana { position: absolute; right: -60px; bottom: 30px; width: 660px; height: 660px; z-index: -1; opacity: .09; pointer-events: none; }
+.filigrana svg { width: 100%; height: 100%; }
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+.marchio { display: flex; align-items: center; gap: 16px; flex: none; }
+.marchio .nome { font-size: 22px; font-weight: 600; letter-spacing: 6px; color: #C9A45C; }
+.tenue { color: #9A968C; }
+.pillola { padding: 8px 18px; border: 1.5px solid var(--colore); border-radius: 999px; font-size: 20px;
+  font-weight: 600; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+.pillola.piena { background: var(--colore); color: #0E0F12; }
+.pillola.mancante { border-style: dashed; color: #9A968C; border-color: #5A5850; }
+.riga { display: flex; align-items: center; gap: 32px; padding: 24px 0; border-top: 1px solid #2E3036; }
+.riga .ora { width: 120px; font-size: 40px; font-weight: 600; color: var(--colore); flex: none; }
+.riga .testo { flex: 1; min-width: 0; }
+.riga .titolo { font-size: 38px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga .sotto { font-size: 24px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.riga .tv { width: 290px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+</style>
+</head>
+<body>
+
+
+<div class="tela" style="--colore: #7FB7E6; padding: 72px; background: radial-gradient(110% 60% at 100% 0%, rgba(127,183,230,0.16) 0%, #0E0F12 55%)">
+  <div style="position: absolute; left: 0; right: 0; top: 0; height: 14px; background: #7FB7E6"></div>
+  <div class="filigrana" style="color: #7FB7E6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 110l340 230"/><path d="M120 150v70M160 210v70M250 230v70M290 290v60"/><path d="M120 150l26 10-26 12M250 230l26 10-26 12"/><path d="M60 330l170-60M80 350l170-60"/></svg>
+</div>
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px">
+    <div class="marchio"><svg width="52" height="52" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#15161A" stroke="#C9A45C" stroke-width="3"/><line x1="86" y1="50" x2="72" y2="34" stroke="#C9A45C" stroke-width="4" stroke-linecap="round"/><line x1="114" y1="50" x2="128" y2="34" stroke="#C9A45C" stroke-width="4" stroke-linecap="round"/><rect x="34" y="50" width="132" height="100" rx="16" fill="none" stroke="#C9A45C" stroke-width="5"/><path d="M66 86 A34 34 0 0 1 134 86" fill="none" stroke="#C9A45C" stroke-width="6" stroke-linecap="round" stroke-opacity="0.7"/><path d="M80 86 A20 20 0 0 1 120 86" fill="none" stroke="#C9A45C" stroke-width="6" stroke-linecap="round" stroke-opacity="0.45"/><rect x="84" y="94" width="32" height="46" fill="#C9A45C"/><text x="100" y="109" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0E0F12">1</text><rect x="50" y="110" width="32" height="30" fill="#EDE6D6"/><text x="66" y="125" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0E0F12">2</text><rect x="118" y="118" width="32" height="22" fill="#EDE6D6"/><text x="134" y="133" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0E0F12">3</text></svg><div class="nome">POSTO IN TRIBUNA</div></div>
+    <div class="tenue" style="font-size: 24px">Sabato 12 dicembre</div>
+  </div>
+  <div class="serif" style="margin-top: 44px; font-size: 110px; font-weight: 600; line-height: 1.1">Sci alpino</div>
+  <div style="width: 96px; height: 6px; border-radius: 3px; background: #7FB7E6; margin-top: 20px"></div>
+  <div class="tenue" style="font-size: 28px; margin-top: 16px">Coppa del Mondo sci alpino</div>
+  <div style="margin-top: 32px; display: flex; flex-direction: column; border-bottom: 1px solid #2E3036">
+    
+    <div class="riga">
+      <div class="ora">10:00</div>
+      <div class="testo"><div class="titolo">Gigante maschile</div><div class="sotto tenue">Val d&#39;Isère (FRA) · 2ª manche 13:00</div></div>
+      <div class="tv">
+        <span class="pillola piena">Rai 2</span><span class="pillola piena">Rai Sport</span>
+        
+      </div>
+    </div>
+    
+    <div class="riga">
+      <div class="ora">19:00</div>
+      <div class="testo"><div class="titolo">Discesa femminile</div><div class="sotto tenue">Beaver Creek (USA)</div></div>
+      <div class="tv">
+        <span class="pillola piena">Rai 2</span><span class="pillola piena">discovery+</span>
+        
+      </div>
+    </div>
+    
+  </div>
+  <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center">
+    
+    <div class="tenue" style="font-size: 24px"></div>
+    <div class="tenue" style="font-size: 24px">2 / 8</div>
+    
+  </div>
+</div>
+
+</body>
+</html>

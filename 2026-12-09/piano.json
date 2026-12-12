@@ -1,0 +1,21 @@
+{
+  "giorno": "2026-12-09",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_basket.png",
+    "carosello_03_pallavolo.png",
+    "carosello_04_pallamano.png",
+    "carosello_05_calcio.png"
+  ],
+  "post_singoli": [],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "09:15"
+    }
+  ],
+  "avvisi": [
+    "20:00 LaLiga (LaLiga): piattaforma da verificare"
+  ]
+}

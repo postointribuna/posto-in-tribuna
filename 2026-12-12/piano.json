@@ -1,0 +1,60 @@
+{
+  "giorno": "2026-12-12",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_sci_alpino.png",
+    "carosello_03_biathlon.png",
+    "carosello_04_sci_nordico.png",
+    "carosello_05_snowboard_freestyle.png",
+    "carosello_06_sport_ghiaccio.png",
+    "carosello_07_tennis.png",
+    "carosello_08_calcio.png"
+  ],
+  "post_singoli": [
+    {
+      "file": "post_sci_alpino.png",
+      "sport": "sci_alpino",
+      "pubblica_alle": "08:30",
+      "didascalia": "Sci alpino oggi in TV · Sabato 12 dicembre\n\n10:00 Gigante maschile · Rai 2, Rai Sport\n19:00 Discesa femminile · Rai 2, discovery+\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #scialpino"
+    },
+    {
+      "file": "post_biathlon.png",
+      "sport": "biathlon",
+      "pubblica_alle": "10:45",
+      "didascalia": "Biathlon oggi in TV · Sabato 12 dicembre\n\n12:15 Inseguimento femminile · discovery+\n14:45 Inseguimento maschile · discovery+\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #biathlon"
+    },
+    {
+      "file": "post_sci_nordico.png",
+      "sport": "sci_nordico",
+      "pubblica_alle": "11:30",
+      "didascalia": "Sci nordico oggi in TV · Sabato 12 dicembre\n\n13:00 Salto · Trampolino F · discovery+\n14:30 Fondo · Sprint TL · Rai Sport, discovery+\n15:40 Salto · Trampolino M · discovery+\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #scidifondo"
+    },
+    {
+      "file": "post_snowboard_freestyle.png",
+      "sport": "snowboard_freestyle",
+      "pubblica_alle": "16:00",
+      "didascalia": "Snowboard e freestyle oggi in TV · Sabato 12 dicembre\n\n17:30 Snowboard · Gigante parallelo · Rai Sport, discovery+\n20:00 Freestyle · Slopestyle · discovery+\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #snowboard"
+    },
+    {
+      "file": "post_sport_ghiaccio.png",
+      "sport": "sport_ghiaccio",
+      "pubblica_alle": "09:30",
+      "didascalia": "Bob, slittino e ghiaccio oggi in TV · Sabato 12 dicembre\n\n11:00 Bob · Monobob femminile · discovery+, YouTube IBSF\n15:00 Bob a quattro · discovery+, YouTube IBSF\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #bob"
+    },
+    {
+      "file": "curiosita_sci_alpino.png",
+      "sport": "sci_alpino",
+      "tipo": "curiosita",
+      "pubblica_alle": "13:00",
+      "didascalia": "Quota 100: il record di Mikaela Shiffrin\n\nIl 23 febbraio 2025, sulle nevi di Sestriere, la statunitense Mikaela Shiffrin ha vinto la sua centesima gara di Coppa del Mondo. Nessuno, uomo o donna, era mai arrivato a tre cifre: il primato precedente era dello svedese Ingemar Stenmark, fermo a 86 vittorie dal 1989.\n\nGli orari di tutti gli sport in TV ogni mattina su @postointribuna\n#postointribuna #sportintv #scialpino"
+    }
+  ],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "10:00"
+    }
+  ],
+  "avvisi": []
+}
