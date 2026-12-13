@@ -1,0 +1,80 @@
+# Settimana lunedì 14 - domenica 20 dicembre 2026. Orari italiani.
+# Fonti principali: OA Sport (sci alpino Val Gardena e St. Moritz, 13/12), FISI (gare in Italia), siti degli organizzatori
+# (Engelberg, Ramsau, Cortina IBSF), UCI Cyclocross World Cup, Sky Sport, sportschau.de, TuttoMercatoWeb, UEFA, FIGC.
+# Elenco completo delle fonti e dei dubbi nella pull request "Settimana 14-20 dicembre 2026".
+# Sport a torneo: una riga per competizione per giorno. Le piattaforme scritte qui valgono più della tabella diritti.
+# Ferme o senza voci verificate: biathlon (riprende a Pokljuka il 31/12), sci di fondo (Tour de Ski dal 1/1),
+# Formula E (Jeddah rinviata ad aprile 2027), Europa League, Serie A femminile, Champions Cup e Challenge Cup rugby.
+eventi:
+  # --- Sci alpino ---
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Discesa maschile, dettaglio: Val Gardena (ITA) · recupero di Beaver Creek, inizio: "2026-12-17 11:45", importanza: 3, piattaforme: [Rai, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Super-G femminile, dettaglio: St. Moritz (SUI), inizio: "2026-12-18 10:30", importanza: 3, piattaforme: [Rai, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Super-G maschile, dettaglio: Val Gardena (ITA), inizio: "2026-12-18 12:00", importanza: 3, piattaforme: [Rai, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Super-G femminile, dettaglio: St. Moritz (SUI), inizio: "2026-12-19 10:30", importanza: 3, piattaforme: [Rai, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Discesa maschile, dettaglio: Val Gardena (ITA) · Saslong, inizio: "2026-12-19 12:00", importanza: 3, piattaforme: [Rai, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Gigante femminile, dettaglio: St. Moritz (SUI) · 2ª manche 12:30, inizio: "2026-12-20 09:30", importanza: 3, piattaforme: [Rai, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Gigante maschile, dettaglio: Alta Badia (ITA) · 2ª manche 13:30, inizio: "2026-12-20 10:30", importanza: 3, piattaforme: [Rai, discovery+]}
+  # --- Sci nordico: combinata e salto ---
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Mass start F, dettaglio: Ramsau (AUT) · salto 15:20, inizio: "2026-12-18 13:00", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Mass start M, dettaglio: Ramsau (AUT) · salto 16:10, inizio: "2026-12-18 13:45", importanza: 2, piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Gundersen F, dettaglio: Ramsau (AUT) · fondo 15:30, inizio: "2026-12-19 09:10", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo combinata nordica, titolo: Combinata · Gundersen M, dettaglio: Ramsau (AUT) · fondo 14:45, inizio: "2026-12-19 09:55", importanza: 2, piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino F, dettaglio: Engelberg (SUI), inizio: "2026-12-19 13:15", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino M, dettaglio: Engelberg (SUI), inizio: "2026-12-19 16:00", importanza: 2, piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino F, dettaglio: Engelberg (SUI), inizio: "2026-12-20 13:30", piattaforme: [discovery+]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Trampolino M, dettaglio: Engelberg (SUI), inizio: "2026-12-20 16:00", importanza: 2, piattaforme: [discovery+]}
+  # --- Snowboard e freestyle ---
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo snowboard, titolo: Snowboard · Gigante parallelo, dettaglio: Carezza (ITA) · finali, inizio: "2026-12-17 13:00", importanza: 2, piattaforme: [discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo freestyle, titolo: Ski cross, dettaglio: San Candido (ITA), inizio: "2026-12-19 12:15", importanza: 2, piattaforme: [discovery+]}
+  - {sport: snowboard_freestyle, competizione: Coppa del Mondo freestyle, titolo: Ski cross, dettaglio: San Candido (ITA), inizio: "2026-12-20 11:00", importanza: 2, piattaforme: [discovery+]}
+  # --- Bob e skeleton (Cortina) ---
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob · Monobob femminile, dettaglio: Cortina (ITA), inizio: "2026-12-18 13:30", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo skeleton, titolo: Skeleton femminile, dettaglio: Cortina (ITA), inizio: "2026-12-18 17:00", importanza: 2, piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo skeleton, titolo: Skeleton maschile, dettaglio: Cortina (ITA), inizio: "2026-12-19 10:00", importanza: 2, piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob a due maschile, dettaglio: Cortina (ITA), inizio: "2026-12-19 13:30", importanza: 2, piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo skeleton, titolo: Skeleton · Squadre miste, dettaglio: Cortina (ITA), inizio: "2026-12-19 17:00", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob a due femminile, dettaglio: Cortina (ITA), inizio: "2026-12-20 09:45", piattaforme: [discovery+, YouTube IBSF]}
+  - {sport: sport_ghiaccio, competizione: Coppa del Mondo bob, titolo: Bob a quattro, dettaglio: Cortina (ITA), inizio: "2026-12-20 13:30", importanza: 2, piattaforme: [discovery+, YouTube IBSF]}
+  # --- Hockey su ghiaccio (solo le partite del Bolzano: calendario di Val Pusteria e Milano non verificato) ---
+  - {sport: hockey_ghiaccio, competizione: ICE Hockey League, titolo: ICE Hockey League, dettaglio: "Bolzano – Ferencváros", inizio: "2026-12-16 19:45", piattaforme: [Sporteurope.TV]}
+  - {sport: hockey_ghiaccio, competizione: ICE Hockey League, titolo: ICE Hockey League, dettaglio: "Villach – Bolzano", inizio: "2026-12-18 19:15", piattaforme: [Sporteurope.TV]}
+  - {sport: hockey_ghiaccio, competizione: ICE Hockey League, titolo: ICE Hockey League, dettaglio: "Bolzano – Olimpija Lubiana", inizio: "2026-12-20 18:00", piattaforme: [Sporteurope.TV]}
+  # --- Basket ---
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Orlando – Philadelphia · nella notte", inizio: "2026-12-15 01:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurocup, titolo: Eurocup, dettaglio: "3 partite delle italiane · dalle 18:00", inizio: "2026-12-15 18:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Basketball Champions League, titolo: Basketball Champions League, dettaglio: "1 partita · Reggio Emilia – Unicaja Malaga", inizio: "2026-12-15 20:00", piattaforme: [DAZN]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Cleveland – San Antonio · nella notte", inizio: "2026-12-16 02:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurocup, titolo: Eurocup, dettaglio: "3 partite delle italiane · dalle 17:30", inizio: "2026-12-16 17:30", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurolega, titolo: Eurolega, dettaglio: "1 partita · Besiktas – Olimpia Milano", inizio: "2026-12-16 18:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Minnesota – LA Lakers · nella notte", inizio: "2026-12-17 03:30", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurolega, titolo: Eurolega, dettaglio: "2 partite · Efes – Milano 18:30, Barcellona – Virtus Bologna 20:45", inizio: "2026-12-18 18:30", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Miami – LA Clippers · nella notte", inizio: "2026-12-19 02:00", piattaforme: [Prime Video]}
+  - {sport: basket, competizione: Serie A basket, titolo: Serie A basket, dettaglio: "12ª giornata · 4 partite · dalle 20:00", inizio: "2026-12-19 20:00", piattaforme: [LBA TV]}
+  - {sport: basket, competizione: Serie A basket, titolo: Serie A basket, dettaglio: "4 partite · dalle 16:00 · Venezia – Milano anche su Cielo", inizio: "2026-12-20 16:00", importanza: 2, piattaforme: [LBA TV, Sky Sport, NOW, Cielo]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Toronto – Houston", inizio: "2026-12-20 21:30", piattaforme: [Sky Sport, NOW]}
+  # --- Ciclismo ---
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite femminile, dettaglio: Anversa (BEL), inizio: "2026-12-19 13:40", importanza: 2, piattaforme: [RaiPlay, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite maschile, dettaglio: Anversa (BEL), inizio: "2026-12-19 15:10", importanza: 2, piattaforme: [RaiPlay, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite femminile, dettaglio: Koksijde (BEL), inizio: "2026-12-20 13:40", importanza: 2, piattaforme: [RaiPlay, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite maschile, dettaglio: Koksijde (BEL), inizio: "2026-12-20 15:10", importanza: 2, piattaforme: [RaiPlay, discovery+]}
+  # --- Pallavolo ---
+  - {sport: pallavolo, competizione: CEV Champions League volley, titolo: CEV Champions League volley, dettaglio: "Femminile · Rzeszów – Conegliano 18:00 · Novara – Dresda 20:30", inizio: "2026-12-16 18:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: pallavolo, competizione: CEV Champions League volley, titolo: CEV Champions League volley, dettaglio: "Femminile · Eczacıbaşı – Scandicci 18:00 · Milano – Fenerbahçe 20:30", inizio: "2026-12-17 18:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: pallavolo, competizione: Serie A1 volley femminile, titolo: Serie A1 volley femminile, dettaglio: "15ª giornata · dalle 15:00", inizio: "2026-12-20 15:00", piattaforme: [DAZN]}
+  - {sport: pallavolo, competizione: Superlega, titolo: Superlega, dettaglio: "11ª giornata · 5 partite · dalle 16:00", inizio: "2026-12-20 16:00", piattaforme: [VBTV, DAZN]}
+  # --- Rugby ---
+  - {sport: rugby, competizione: United Rugby Championship, titolo: United Rugby Championship, dettaglio: "Derby Zebre – Benetton · Parma", inizio: "2026-12-19 14:30", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: rugby, competizione: Serie A Elite rugby, titolo: Serie A Elite rugby, dettaglio: "7ª giornata · 5 partite · alle 14:30", inizio: "2026-12-19 14:30", piattaforme: [Rai Sport, RaiPlay]}
+  # --- Calcio femminile ---
+  - {sport: calcio_femminile, competizione: Women's Champions League, titolo: Women's Champions League, dettaglio: "6ª giornata · 9 partite · alle 21:00", inizio: "2026-12-16 21:00", importanza: 2, piattaforme: [Disney+]}
+  # --- Calcio (Serie A, Premier League, LaLiga, Bundesliga e Champions League arrivano da football-data) ---
+  - {sport: calcio, competizione: Serie C, titolo: Serie C, dettaglio: "2 partite · dalle 20:30 · Latina – Livorno anche su Rai Sport", inizio: "2026-12-14 20:30", piattaforme: [Sky Sport, NOW, Rai Sport]}
+  - {sport: calcio, competizione: Coppa Italia, titolo: Coppa Italia, dettaglio: "Ottavi · Bologna – Palermo", inizio: "2026-12-15 21:00", importanza: 2}
+  - {sport: calcio, competizione: Coppa Italia, titolo: Coppa Italia, dettaglio: "Ottavi · Napoli – Fiorentina", inizio: "2026-12-16 21:00", importanza: 2}
+  - {sport: calcio, competizione: Conference League, titolo: Conference League, dettaglio: "6ª giornata · 18 partite · alle 21:00", inizio: "2026-12-17 21:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: calcio, competizione: Serie B, titolo: Serie B, dettaglio: "1 partita · Verona – Cremonese", inizio: "2026-12-18 20:30"}
+  - {sport: calcio, competizione: Serie C, titolo: Serie C, dettaglio: "5 partite · dalle 20:30 · Scafatese – Savoia anche su Rai Sport", inizio: "2026-12-18 20:30", piattaforme: [Sky Sport, NOW, Rai Sport]}
+  - {sport: calcio, competizione: Serie C, titolo: Serie C, dettaglio: "12 partite · dalle 14:30", inizio: "2026-12-19 14:30", piattaforme: [Sky Sport, NOW]}
+  - {sport: calcio, competizione: Serie B, titolo: Serie B, dettaglio: "7 partite · dalle 15:00", inizio: "2026-12-19 15:00"}
+  - {sport: calcio, competizione: Serie C, titolo: Serie C, dettaglio: "13 partite · dalle 12:30", inizio: "2026-12-20 12:30", piattaforme: [Sky Sport, NOW]}
+  - {sport: calcio, competizione: Serie B, titolo: Serie B, dettaglio: "2 partite · dalle 15:00", inizio: "2026-12-20 15:00"}
