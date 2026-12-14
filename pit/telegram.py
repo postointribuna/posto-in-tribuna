@@ -110,7 +110,13 @@ def anteprima(cartella: Path, con_tasti: bool = False) -> None:
         media[0]["caption"] = f"Anteprima carosello · {piano['giorno']}"
         file = {f"foto{i}": (p.name, p.read_bytes(), "image/png") for i, p in enumerate(immagini)}
         _chiama("sendMediaGroup", {"chat_id": cid, "media": json.dumps(media)}, file)
-    righe = [f"Posto in Tribuna · {piano['giorno']}", ""]
+    for p in piano["post_singoli"]:
+        immagine = cartella / p["file"]
+        if p.get("tipo") == "curiosita" and immagine.exists():
+            didascalia = f"Anteprima curiosità · esce alle {p['pubblica_alle']}\n\n{p.get('didascalia', '')}"
+            _chiama("sendPhoto", {"chat_id": cid, "caption": didascalia[:1024]},  # Telegram: massimo 1024 caratteri
+                    {"photo": (immagine.name, immagine.read_bytes(), "image/png")})
+    righe =[f"Posto in Tribuna · {piano['giorno']}", ""]
     if piano["post_singoli"]:
         righe.append("Post singoli previsti:")
         from pit.grafica import nome_sport
