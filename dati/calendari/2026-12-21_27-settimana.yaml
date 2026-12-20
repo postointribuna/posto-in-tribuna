@@ -1,0 +1,36 @@
+# Settimana lunedì 21 - domenica 27 dicembre 2026. Orari italiani.
+# Fonti principali: Les 3 Vallées e Racer Ready (slalom di Courchevel e Madonna di Campiglio), Inter.it (Supercoppa),
+# Fox Sports e Sky Sport (NBA di Natale), FBSchedules (NFL, orari ET convertiti), Velora Cycling (ciclocross Gavere),
+# Sporticily e TuttoMercatoWeb (Serie B), Tuttosport (Superlega), OA Sport e bet365 (Eurolega, Serie A basket).
+# Elenco completo delle fonti e dei dubbi nella pull request "Settimana 21-27 dicembre 2026".
+# Sport a torneo: una riga per competizione per giorno. Le piattaforme scritte qui valgono più della tabella diritti.
+# Pausa natalizia: biathlon, sci di fondo, salto, bob, skeleton, slittino, pattinaggio e Formula 1 sono fermi;
+# Serie A femminile, Bundesliga e Coppa Italia non giocano.
+eventi:
+  # --- Sci alpino ---
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Slalom femminile, dettaglio: Courchevel (FRA) · notturna · 2ª manche 20:45, inizio: "2026-12-22 17:45", importanza: 3, piattaforme: [Rai, Eurosport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Slalom maschile 3Tre, dettaglio: Madonna di Campiglio (ITA) · notturna · 2ª manche 20:45, inizio: "2026-12-23 17:45", importanza: 3, piattaforme: [Rai, Eurosport]}
+  # --- Basket ---
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Cleveland – New York · nella notte", inizio: "2026-12-22 01:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "2 partite · nella notte · Oklahoma City – Detroit 02:00, Golden State – Dallas 04:30", inizio: "2026-12-23 02:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurolega, titolo: Eurolega, dettaglio: "19ª giornata · Olimpia Milano – Paris", inizio: "2026-12-23 20:30", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "2 partite · nella notte · Philadelphia – Houston 01:30, Lakers – Denver 04:00", inizio: "2026-12-24 01:30", piattaforme: [Prime Video]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Christmas Day · 3 partite · Knicks – Spurs 18:00, Celtics – Heat 20:30, Lakers – 76ers 23:00", inizio: "2026-12-25 18:00", importanza: 3, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Christmas Day · 2 partite nella notte · Thunder – Timberwolves 02:00, Warriors – Nuggets 04:30", inizio: "2026-12-26 02:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Serie A basket, titolo: Serie A basket, dettaglio: "Santo Stefano · Virtus Bologna – Derthona Tortona", inizio: "2026-12-26 20:00", piattaforme: [LBA TV]}
+  - {sport: basket, competizione: Serie A basket, titolo: Serie A basket, dettaglio: "Olimpia Milano – Roma", inizio: "2026-12-27 16:00", importanza: 2, piattaforme: [LBA TV]}
+  # --- Football americano ---
+  - {sport: football_americano, competizione: NFL, titolo: NFL, dettaglio: "Christmas Day · Green Bay – Chicago 19:00, Buffalo – Denver 22:30", inizio: "2026-12-25 19:00", importanza: 2, piattaforme: [DAZN]}
+  - {sport: football_americano, competizione: NFL, titolo: NFL, dettaglio: "2 partite · Rams – Seattle nella notte 02:15, Cincinnati – Indianapolis 22:30", inizio: "2026-12-26 02:15", piattaforme: [DAZN]}
+  - {sport: football_americano, competizione: NFL, titolo: NFL, dettaglio: "16ª settimana · 10 partite · dalle 02:00 · 6 alle 19:00", inizio: "2026-12-27 02:00", importanza: 2, piattaforme: [DAZN]}
+  # --- Ciclismo ---
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite femminile, dettaglio: Gavere (BEL), inizio: "2026-12-26 13:40", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite maschile, dettaglio: Gavere (BEL), inizio: "2026-12-26 15:10", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite femminile, dettaglio: Namur (BEL), inizio: "2026-12-27 13:40", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite maschile, dettaglio: Namur (BEL), inizio: "2026-12-27 15:10", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  # --- Pallavolo ---
+  - {sport: pallavolo, competizione: Superlega, titolo: Superlega, dettaglio: "Santo Stefano · Cuneo – Modena", inizio: "2026-12-26 18:00", piattaforme: [VBTV]}
+  # --- Calcio ---
+  - {sport: calcio, competizione: Supercoppa italiana, titolo: Inter – Lazio, dettaglio: Supercoppa italiana · San Siro, inizio: "2026-12-22 21:00", importanza: 3, piattaforme: [Canale 5, Mediaset Infinity]}
+  - {sport: calcio, competizione: Serie B, titolo: Serie B, dettaglio: "19ª giornata · 1 partita · Avellino – Juve Stabia", inizio: "2026-12-26 17:15"}
+  - {sport: calcio, competizione: Serie B, titolo: Serie B, dettaglio: "19ª giornata · 9 partite · dalle 12:30", inizio: "2026-12-27 12:30"}
