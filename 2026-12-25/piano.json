@@ -1,0 +1,37 @@
+{
+  "giorno": "2026-12-25",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_basket.png",
+    "carosello_03_football_americano.png"
+  ],
+  "post_singoli": [
+    {
+      "file": "post_basket.png",
+      "sport": "basket",
+      "pubblica_alle": "16:30",
+      "didascalia": "Basket oggi in TV · Venerdì 25 dicembre\n\n18:00 NBA (Christmas Day) · Sky Sport, NOW\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #basket"
+    },
+    {
+      "file": "post_football_americano.png",
+      "sport": "football_americano",
+      "pubblica_alle": "17:30",
+      "didascalia": "Football americano oggi in TV · Venerdì 25 dicembre\n\n19:00 NFL (Christmas Day) · DAZN\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #nfl"
+    },
+    {
+      "file": "curiosita_football_americano.png",
+      "sport": "football_americano",
+      "tipo": "curiosita",
+      "pubblica_alle": "13:00",
+      "didascalia": "Natale 1971: la partita NFL più lunga di sempre\n\nIl 25 dicembre 1971, nei playoff della AFC, Kansas City e Miami giocarono 82 minuti e 40 secondi, con due tempi supplementari. A decidere fu il piede di Garo Yepremian, con un field goal da 37 yard: 27-24 per i Dolphins. Secondo una classifica pubblicata nel novembre 2025, resta ancora la gara più lunga della storia NFL.\n\nGli orari di tutti gli sport in TV ogni mattina su @postointribuna\n#postointribuna #sportintv #nfl"
+    }
+  ],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "10:00"
+    }
+  ],
+  "avvisi": []
+}

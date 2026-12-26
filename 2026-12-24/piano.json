@@ -1,0 +1,24 @@
+{
+  "giorno": "2026-12-24",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_basket.png"
+  ],
+  "post_singoli": [
+    {
+      "file": "curiosita_basket.png",
+      "sport": "basket",
+      "tipo": "curiosita",
+      "pubblica_alle": "13:00",
+      "didascalia": "Cento punti in una partita: Wilt Chamberlain\n\nIl 2 marzo 1962, a Hershey in Pennsylvania, Wilt Chamberlain segnò 100 punti con i Philadelphia Warriors contro i New York Knicks, nel 169-147 finale. Tirò 36 su 63 dal campo e 28 su 32 ai liberi. È ancora il primato assoluto della NBA: il più vicino è l'83 di Bam Adebayo contro i Wizards, il 10 marzo 2026.\n\nGli orari di tutti gli sport in TV ogni mattina su @postointribuna\n#postointribuna #sportintv #basket"
+    }
+  ],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "10:00"
+    }
+  ],
+  "avvisi": []
+}
