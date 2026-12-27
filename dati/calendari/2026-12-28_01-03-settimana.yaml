@@ -1,0 +1,61 @@
+# Settimana lunedì 28 dicembre 2026 - domenica 3 gennaio 2027. Orari italiani.
+# Fonti principali: OA Sport (sci alpino, Tournée dei 4 Trampolini, Tour de Ski, United Cup), Il Post (sport in tv nelle feste),
+# NBA.com (calendario regular season, orari ET convertiti +6 ore), FBSchedules (NFL settimana 17, orari ET convertiti),
+# tour-magazin.de e Velora Cycling (ciclocross Besançon e Zonhoven), Corriere dello Sport (Superlega).
+# Elenco completo delle fonti e dei dubbi nella pull request "Settimana 28 dicembre - 3 gennaio".
+# Sport a torneo: una riga per competizione per giorno. Le piattaforme scritte qui valgono più della tabella diritti.
+# Pausa invernale: Serie B (riprende il 9 gennaio), Bundesliga (8 gennaio), biathlon, bob, skeleton, slittino e pattinaggio
+# di velocità senza gare verificate. Serie A, LaLiga e Premier League arrivano da football-data (Serie A: 17ª giornata il 2-3 gennaio).
+eventi:
+  # --- Sci alpino ---
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Gigante femminile, dettaglio: Gosau (AUT) · 1ª manche 10:00 · 2ª manche 13:00, inizio: "2026-12-28 10:00", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Discesa libera maschile, dettaglio: Bormio (ITA) · pista Stelvio, inizio: "2026-12-28 11:30", importanza: 3, piattaforme: [Rai 2, Eurosport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Slalom femminile, dettaglio: Gosau (AUT) · 1ª manche 10:00 · 2ª manche 13:30, inizio: "2026-12-29 10:00", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: SuperG maschile, dettaglio: Bormio (ITA) · pista Stelvio, inizio: "2026-12-29 11:30", importanza: 3, piattaforme: [Rai 2, Eurosport]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Gigante maschile, dettaglio: Kranjska Gora (SLO) · 1ª manche, inizio: "2027-01-02 10:00", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: sci_alpino, competizione: Coppa del Mondo sci alpino, titolo: Slalom maschile, dettaglio: Kranjska Gora (SLO) · 1ª manche, inizio: "2027-01-03 10:00", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  # --- Salto con gli sci: Tournée dei 4 Trampolini (prima edizione con le donne) ---
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Qualificazioni femminili, dettaglio: Oberstdorf (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-28 13:30", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Gara femminile, dettaglio: Oberstdorf (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-28 15:15", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Qualificazioni maschili, dettaglio: Oberstdorf (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-28 17:45", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Gara maschile, dettaglio: Oberstdorf (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-29 16:30", importanza: 3, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Qualificazioni femminili, dettaglio: Garmisch-Partenkirchen (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-31 12:15", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Gara femminile, dettaglio: Garmisch-Partenkirchen (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-31 14:00", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Qualificazioni maschili, dettaglio: Garmisch-Partenkirchen (GER) · Tournée dei 4 Trampolini, inizio: "2026-12-31 16:30", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Gara maschile, dettaglio: Garmisch-Partenkirchen (GER) · Capodanno, inizio: "2027-01-01 16:30", importanza: 3, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Qualificazioni femminili, dettaglio: Innsbruck (AUT) · Tournée dei 4 Trampolini, inizio: "2027-01-02 13:30", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Gara femminile, dettaglio: Innsbruck (AUT) · Tournée dei 4 Trampolini, inizio: "2027-01-02 15:30", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Qualificazioni maschili, dettaglio: Innsbruck (AUT) · Tournée dei 4 Trampolini, inizio: "2027-01-02 17:45", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo salto con gli sci, titolo: Salto · Gara maschile, dettaglio: Innsbruck (AUT) · Tournée dei 4 Trampolini, inizio: "2027-01-03 16:30", importanza: 3, piattaforme: [Rai Sport, Eurosport]}
+  # --- Sci di fondo: Tour de Ski, prime tre tappe a Les Rousses (FRA) ---
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Tour de Ski · Qualificazioni sprint, dettaglio: Les Rousses (FRA) · tecnica classica · donne e uomini, inizio: "2027-01-01 11:45", piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Tour de Ski · Finali sprint, dettaglio: Les Rousses (FRA) · tecnica classica, inizio: "2027-01-01 14:15", importanza: 3, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Tour de Ski · 20 km femminile, dettaglio: Les Rousses (FRA) · partenza in linea · tecnica classica, inizio: "2027-01-02 10:25", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Tour de Ski · 20 km maschile, dettaglio: Les Rousses (FRA) · partenza in linea · tecnica classica, inizio: "2027-01-02 14:15", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Tour de Ski · 15 km femminile, dettaglio: Les Rousses (FRA) · inseguimento · tecnica libera, inizio: "2027-01-03 13:20", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  - {sport: sci_nordico, competizione: Coppa del Mondo sci di fondo, titolo: Tour de Ski · 15 km maschile, dettaglio: Les Rousses (FRA) · inseguimento · tecnica libera, inizio: "2027-01-03 15:30", importanza: 2, piattaforme: [Rai Sport, Eurosport]}
+  # --- Basket ---
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "4 partite · nella notte · New Orleans – Toronto 01:30, Cleveland – Boston 02:00, Golden State – Phoenix 03:00, Minnesota – Denver 04:30", inizio: "2026-12-29 01:30", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurolega, titolo: Eurolega, dettaglio: "Fenerbahçe – Panathinaikos", inizio: "2026-12-29 18:45", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "9 partite · nella notte · dalle 01:00 · Miami – Dallas 02:00, Houston – Lakers 04:30", inizio: "2026-12-30 01:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Eurolega, titolo: Eurolega, dettaglio: "Virtus Bologna – Olimpia Milano", inizio: "2026-12-30 20:30", importanza: 3, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "6 partite · nella notte · New Orleans – Detroit 01:00, Houston – Golden State 04:00", inizio: "2026-12-31 01:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "San Silvestro · 9 partite · dalle 19:00 · l'ultima alle 03:00", inizio: "2026-12-31 19:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "Capodanno · 6 partite · dalle 23:00 · l'ultima alle 03:30", inizio: "2027-01-01 23:00", importanza: 2, piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Serie A basket, titolo: Serie A basket, dettaglio: "Olimpia Milano – Varese", inizio: "2027-01-02 17:00", importanza: 2, piattaforme: [LBA TV]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "10 partite · dalle 19:00 · l'ultima alle 04:00", inizio: "2027-01-02 19:00", piattaforme: [Sky Sport, NOW]}
+  - {sport: basket, competizione: Serie A basket, titolo: Serie A basket, dettaglio: "Napoli – Virtus Bologna", inizio: "2027-01-03 12:00", piattaforme: [LBA TV]}
+  - {sport: basket, competizione: NBA, titolo: NBA, dettaglio: "8 partite · dalle 23:00 · l'ultima alle 02:00", inizio: "2027-01-03 23:00", piattaforme: [Sky Sport, NOW]}
+  # --- Football americano: NFL, 17ª settimana ---
+  - {sport: football_americano, competizione: NFL, titolo: NFL, dettaglio: "17ª settimana · giovedì sera USA · Baltimore – Cincinnati", inizio: "2027-01-01 02:15", piattaforme: [DAZN]}
+  - {sport: football_americano, competizione: NFL, titolo: NFL, dettaglio: "17ª settimana · Washington – Jacksonville", inizio: "2027-01-02 22:30", piattaforme: [DAZN]}
+  - {sport: football_americano, competizione: NFL, titolo: NFL, dettaglio: "17ª settimana · 12 partite · dalle 02:00 · 8 alle 19:00", inizio: "2027-01-03 02:00", importanza: 2, piattaforme: [DAZN]}
+  # --- Ciclismo: Coppa del Mondo di ciclocross ---
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite femminile, dettaglio: Besançon (FRA), inizio: "2026-12-29 13:40", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite maschile, dettaglio: Besançon (FRA), inizio: "2026-12-29 15:10", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite femminile, dettaglio: Zonhoven (BEL), inizio: "2027-01-03 13:40", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  - {sport: ciclismo, competizione: Coppa del Mondo ciclocross, titolo: Ciclocross · Élite maschile, dettaglio: Zonhoven (BEL), inizio: "2027-01-03 15:10", importanza: 2, piattaforme: [Eurosport, discovery+]}
+  # --- Tennis: United Cup (Perth e Sydney) ---
+  - {sport: tennis, competizione: United Cup, titolo: United Cup, dettaglio: "Perth · 2 sfide · dalle 03:00 · Croazia – Kazakistan", inizio: "2027-01-01 03:00", piattaforme: [SuperTennis]}
+  - {sport: tennis, competizione: United Cup, titolo: United Cup, dettaglio: "4 sfide · Perth e Sydney · Italia – Danimarca alle 03:00", inizio: "2027-01-02 00:30", importanza: 3, piattaforme: [SuperTennis]}
+  - {sport: tennis, competizione: United Cup, titolo: United Cup, dettaglio: "4 sfide · Perth e Sydney · Canada – Italia alle 10:00", inizio: "2027-01-03 00:30", importanza: 3, piattaforme: [SuperTennis]}

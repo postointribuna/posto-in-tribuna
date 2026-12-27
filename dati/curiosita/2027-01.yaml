@@ -1,0 +1,23 @@
+# Curiosità sugli sport: una al giorno alle 13:00 (vedi pit/curiosita.py).
+# Le voci passate restano qui: servono a non ripetere argomenti.
+- data: "2027-01-01"
+  sport: football_americano
+  tipo: regola
+  argomento: conversione da due punti NFL
+  titolo: "La conversione da due punti è arrivata nel 1994"
+  testo: "Dopo una meta, la NFL permette di scegliere: un punto calciando o due punti portando il pallone in end zone da vicino. L'opzione è stata adottata nel 1994, dopo averla provata in NFL Europe, mentre nel football universitario esiste dalla fine degli anni Cinquanta. Il primo a realizzarla fu Tom Tupa dei Cleveland Browns, alla prima giornata di quella stagione, che per questo si guadagnò il soprannome di «Two-Point Tupa»."
+  fonte: https://www.profootballhof.com/news/2-point-conversion-turns-30-years-old
+- data: "2027-01-02"
+  sport: tennis
+  tipo: losapevi
+  argomento: Hopman Cup Perth
+  titolo: "A Perth il tennis a squadre miste ha una lunga storia"
+  testo: "La United Cup si gioca a Perth e a Sydney con squadre miste: una donna e un uomo per nazione, tre incontri tra singolare femminile, maschile e doppio misto. È lo stesso schema della Hopman Cup, che si giocò a Perth dal 1989 al 2019, per 31 edizioni: al Burswood Dome fino al 2012, poi alla Perth Arena. Oggi l'Italia affronta la Danimarca, con le stesse tre sfide."
+  fonte: https://en.wikipedia.org/wiki/Hopman_Cup
+- data: "2027-01-03"
+  sport: sci_alpino
+  tipo: record
+  argomento: Bojan Križaj Kranjska Gora 1982
+  titolo: "Kranjska Gora, quando vinse Križaj davanti a 32.000"
+  testo: "Oggi si corre lo slalom a Kranjska Gora. La prima gara di Coppa del Mondo in Slovenia fu uno slalom il 10 marzo 1968, vinto dal francese Patrick Russel. Il 20 marzo 1982 Bojan Križaj diventò il primo sloveno a vincere una gara di Coppa del Mondo in casa, davanti a 32.000 spettatori: un record di pubblico per la località, secondo Wikipedia ancora imbattuto."
+  fonte: https://en.wikipedia.org/wiki/Vitranc_Cup
