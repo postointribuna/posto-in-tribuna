@@ -119,3 +119,31 @@
   titolo: "Il primo Mondiale di ciclocross, a Parigi"
   testo: "La prima edizione dei Mondiali di ciclocross si corse sabato 4 marzo 1950 alle porte di Parigi, sul plateau di Gravelle, su un percorso di 23,25 chilometri. Vinse il francese Jean Robic. Oggi la Coppa del Mondo fa tappa a Namur, in Belgio: un paese dove il ciclocross è seguitissimo, anche se la disciplina è nata in Francia."
   fonte: https://en.wikipedia.org/wiki/1950_UCI_Cyclo-cross_World_Championships
+- data: "2026-12-28"
+  sport: sci_alpino
+  tipo: losapevi
+  argomento: pista Stelvio Bormio
+  titolo: "Stelvio, la discesa che parte a tutta velocità"
+  testo: "Oggi a Bormio si scende sulla pista Stelvio: 3.250 metri per oltre 1.000 di dislivello, con la pendenza massima del 63% proprio all'inizio. Per questo gli atleti toccano i 100 km/h in pochissimo tempo. Fu costruita in vista dei Mondiali del 1985 e progettata da Oreste Peccedi e Aldo Anzi. Marco Odermatt l'ha definita «una costante lotta per la sopravvivenza»."
+  fonte: https://www.ilpost.it/2026/02/07/bormio-stelvio-pista-olimpiadi/
+- data: "2026-12-29"
+  sport: sci_nordico
+  tipo: losapevi
+  argomento: Tournée dei Quattro Trampolini femminile
+  titolo: "La Tournée dei 4 Trampolini ora è anche rosa"
+  testo: "L'edizione 2026-27 della Tournée dei Quattro Trampolini celebra i 75 anni del torneo e, per la prima volta, include una competizione femminile completa. Le saltatrici gareggiano a Oberstdorf, a Garmisch-Partenkirchen e a Innsbruck, dove il Bergisel è stato dotato di fari per le gare in notturna. Gli uomini sono in gara oggi a Oberstdorf, nella prima delle loro quattro tappe."
+  fonte: https://www.fis-ski.com/ski-jumping/news/2025-26/four-hills-tournament-set-to-host-maiden-women-s-edition-in-2026-27
+- data: "2026-12-30"
+  sport: calcio
+  tipo: storia
+  argomento: Sheffield FC 1857
+  titolo: "Sheffield FC, il club più vecchio del mondo"
+  testo: "Mentre la Premier League gioca la sua 18ª giornata, vale la pena ricordare da dove viene tutto: lo Sheffield Football Club fu fondato il 24 ottobre 1857 da Nathaniel Creswick e William Prest. Per la FIFA è il club più antico del mondo ancora in attività. Le sue regole, pubblicate nel 1859, furono le prime scritte da un club e non da una scuola o da un'università."
+  fonte: https://en.wikipedia.org/wiki/Sheffield_F.C.
+- data: "2026-12-31"
+  sport: sci_nordico
+  tipo: oggi
+  argomento: prima Tour de Ski 2006
+  titolo: "31 dicembre 2006: nasce il Tour de Ski"
+  testo: "Il 31 dicembre 2006, a Monaco di Baviera, si corse la prima tappa della prima Tour de Ski: due prove previste a Nové Město erano state cancellate per la poca neve. La corsa a tappe dello sci di fondo, nata da un'idea di Vegard Ulvang e Jürg Capol, finisce sull'Alpe Cermis in Val di Fiemme. Quell'anno vinsero il tedesco Tobias Angerer e la finlandese Virpi Kuitunen. Domani riparte da Les Rousses."
+  fonte: https://en.wikipedia.org/wiki/Tour_de_Ski
