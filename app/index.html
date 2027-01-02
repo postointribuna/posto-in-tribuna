@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posto in Tribuna</title>
+<meta name="description" content="Il palinsesto dello sport: cosa c'è oggi in TV e dove vederlo.">
+<meta name="theme-color" content="#0E0F12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tribuna">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fondo: #0E0F12; --carta: #16171C; --carta2: #1C1D23; --linea: #2A2B31;
+  --oro: #C9A45C; --crema: #EDE6D6; --tenue: #9A968C; --spento: #6E6A62;
+  --alto: env(safe-area-inset-top, 0px); --basso: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--fondo); color: var(--crema); }
+body { font: 15px/1.4 Inter, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100dvh; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* testata */
+header { position: sticky; top: 0; z-index: 5; background: rgba(14,15,18,.94); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); padding: calc(var(--alto) + 12px) 16px 0; border-bottom: 1px solid var(--linea); }
+.marchio { display: flex; align-items: center; gap: 10px; }
+.marchio img { width: 34px; height: 34px; border-radius: 50%; }
+.marchio h1 { font: 700 20px/1 "Playfair Display", Georgia, serif; margin: 0; letter-spacing: .01em; }
+.marchio small { display: block; font: 500 11px/1.3 Inter, sans-serif; color: var(--oro); letter-spacing: .14em;
+  text-transform: uppercase; margin-top: 3px; }
+.cerca { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--linea); }
+.cerca svg { width: 18px; height: 18px; }
+.ricerca { display: none; margin-top: 12px; }
+.ricerca.aperta { display: block; }
+.ricerca input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--linea);
+  background: var(--carta); color: var(--crema); font: inherit; outline: none; }
+.ricerca input:focus { border-color: var(--oro); }
+
+/* giorni */
+.giorni { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 10px; scrollbar-width: none; }
+.giorni::-webkit-scrollbar, .filtri::-webkit-scrollbar { display: none; }
+.giorno { flex: 0 0 auto; min-width: 58px; padding: 7px 10px; border-radius: 12px; text-align: center;
+  border: 1px solid var(--linea); color: var(--tenue); }
+.giorno b { display: block; font-size: 17px; color: var(--crema); font-weight: 600; }
+.giorno span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.giorno[aria-pressed="true"] { background: var(--oro); border-color: var(--oro); color: #241c0c; }
+.giorno[aria-pressed="true"] b { color: #1a1408; }
+
+/* filtri sport */
+.filtri { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 12px; scrollbar-width: none; }
+.filtro { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--linea); font-size: 13px; color: var(--tenue); white-space: nowrap; }
+.filtro i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--oro)); }
+.filtro[aria-pressed="true"] { color: var(--crema); border-color: var(--c, var(--oro));
+  background: color-mix(in srgb, var(--c, var(--oro)) 18%, transparent); }
+
+/* elenco */
+main { padding: 6px 16px calc(var(--basso) + 90px); max-width: 720px; margin: 0 auto; }
+.fascia { margin: 18px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--spento); display: flex; align-items: center; gap: 10px; }
+.fascia::after { content: ""; flex: 1; height: 1px; background: var(--linea); }
+.evento { position: relative; display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 12px; align-items: start;
+  padding: 12px 12px 12px 14px; margin-bottom: 8px; background: var(--carta); border: 1px solid var(--linea);
+  border-radius: 14px; overflow: hidden; }
+.evento::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.evento.passato { opacity: .45; }
+.evento.ora-in-onda { border-color: var(--c); }
+.ora { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.in-onda { display: block; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #ff6b5e; margin-top: 2px; }
+.corpo { min-width: 0; }
+.sport { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.titolo { font-weight: 600; font-size: 16px; margin: 1px 0 2px; overflow-wrap: anywhere; }
+.dettaglio { font-size: 13px; color: var(--tenue); }
+.tv { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.tv span { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--carta2);
+  border: 1px solid var(--linea); }
+.azioni { display: flex; flex-direction: column; gap: 6px; }
+.icona { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--linea);
+  color: var(--tenue); }
+.icona svg { width: 17px; height: 17px; }
+.icona.attiva { color: var(--oro); border-color: var(--oro); }
+.vuoto { text-align: center; color: var(--tenue); padding: 50px 20px; }
+.vuoto b { display: block; font: 600 20px "Playfair Display", Georgia, serif; color: var(--crema); margin-bottom: 6px; }
+
+/* piede */
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(var(--basso) + 10px);
+  background: linear-gradient(transparent, var(--fondo) 35%); display: flex; justify-content: center; pointer-events: none; }
+footer a { pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+  background: var(--carta); border: 1px solid var(--linea); color: var(--crema); text-decoration: none; font-size: 13px;
+  font-weight: 600; }
+footer a svg { width: 16px; height: 16px; color: var(--oro); }
+.nota { text-align: center; font-size: 12px; color: var(--spento); margin-top: 24px; }
+.avviso { position: fixed; left: 50%; bottom: calc(var(--basso) + 76px); transform: translateX(-50%) translateY(20px);
+  background: var(--crema); color: var(--fondo); padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  opacity: 0; transition: .25s; pointer-events: none; z-index: 10; }
+.avviso.visibile { opacity: 1; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+<header>
+  <div class="marchio">
+    <img src="icona-192.png" alt="">
+    <div><h1>Posto in Tribuna</h1><small>Il palinsesto dello sport</small></div>
+    <button class="cerca" id="btnCerca" aria-label="Cerca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+  <div class="ricerca" id="ricerca"><input id="campoCerca" type="search" placeholder="Cerca sport, competizione o canale (es. DAZN)" autocomplete="off"></div>
+  <nav class="giorni" id="giorni" aria-label="Giorno"></nav>
+  <nav class="filtri" id="filtri" aria-label="Sport"></nav>
+</header>
+<main id="elenco"><div class="vuoto"><b>Un attimo…</b>Sto caricando il palinsesto.</div></main>
+<footer><a href="https://www.instagram.com/postointribuna/" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+  Seguici su @postointribuna</a></footer>
+<div class="avviso" id="avviso"></div>
+
+<script>
+const GIORNI_SETT = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const stato = { dati: null, giorno: 0, sport: "tutti", testo: "", preferiti: new Set() };
+
+// preferenze del telefono (possono non esserci: in quel caso restano solo in memoria)
+function leggiPref() { try { return new Set(JSON.parse(localStorage.getItem("pit-preferiti") || "[]")); } catch { return new Set(); } }
+function salvaPref() { try { localStorage.setItem("pit-preferiti", JSON.stringify([...stato.preferiti])); } catch {} }
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function avviso(testo) {
+  const a = $("avviso"); a.textContent = testo; a.classList.add("visibile");
+  clearTimeout(avviso.t); avviso.t = setTimeout(() => a.classList.remove("visibile"), 2200);
+}
+
+async function carica() {
+  try {
+    const r = await fetch("dati.json?" + Date.now(), { cache: "no-store" });
+    stato.dati = await r.json();
+  } catch {
+    $("elenco").innerHTML = '<div class="vuoto"><b>Nessuna connessione</b>Riprova tra poco.</div>';
+    return;
+  }
+  stato.preferiti = leggiPref();
+  // se oggi non è il primo giorno dei dati (es. dopo mezzanotte), parti dal giorno giusto
+  const oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+  // giorni passati e giorni futuri ancora senza calendario non si mostrano
+  stato.dati.giorni = stato.dati.giorni.filter(g => g.data === oggi || (g.data > oggi && g.eventi.length));
+  if (!stato.dati.giorni.length) stato.dati.giorni = [{ data: oggi, eventi: [] }];
+  const i = stato.dati.giorni.findIndex(g => g.data === oggi);
+  stato.giorno = i > 0 ? i : 0;
+  disegnaGiorni(); disegnaFiltri(); disegna();
+}
+
+function etichettaGiorno(data, i) {
+  const d = new Date(data + "T12:00:00");
+  const oggi = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+  const domani = new Date(Date.now() + 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
+  const nome = data === oggi ? "oggi" : data === domani ? "domani" : GIORNI_SETT[d.getDay()];
+  return { nome, numero: d.getDate() };
+}
+
+function disegnaGiorni() {
+  $("giorni").innerHTML = stato.dati.giorni.map((g, i) => {
+    const e = etichettaGiorno(g.data, i);
+    return `<button class="giorno" data-i="${i}" aria-pressed="${i === stato.giorno}"><span>${e.nome}</span><b>${e.numero}</b></button>`;
+  }).join("");
+}
+
+function sportDelGiorno() {
+  const presenti = new Set(stato.dati.giorni[stato.giorno].eventi.map(e => e.sport));
+  const elenco = [...presenti].map(k => ({ k, ...(stato.dati.sport[k] || { nome: k, colore: "#C9A45C" }) }));
+  elenco.sort((a, b) => (stato.preferiti.has(b.k) - stato.preferiti.has(a.k)) || a.nome.localeCompare(b.nome, "it"));
+  return elenco;
+}
+
+function disegnaFiltri() {
+  const elenco = sportDelGiorno();
+  if (stato.sport !== "tutti" && stato.sport !== "preferiti" && !elenco.some(s => s.k === stato.sport)) stato.sport = "tutti";
+  let html = `<button class="filtro" data-s="tutti" aria-pressed="${stato.sport === "tutti"}">Tutti</button>`;
+  if (stato.preferiti.size) html += `<button class="filtro" data-s="preferiti" aria-pressed="${stato.sport === "preferiti"}">★ Preferiti</button>`;
+  html += elenco.map(s => `<button class="filtro" data-s="${s.k}" style="--c:${s.colore}" aria-pressed="${stato.sport === s.k}"><i></i>${esc(s.nome)}${stato.preferiti.has(s.k) ? " ★" : ""}</button>`).join("");
+  $("filtri").innerHTML = html;
+}
+
+function fascia(ora) {
+  const h = parseInt(ora, 10);
+  return h < 12 ? "Mattina" : h < 18 ? "Pomeriggio" : "Sera";
+}
+
+function disegna() {
+  const g = stato.dati.giorni[stato.giorno];
+  const testo = stato.testo.trim().toLowerCase();
+  const adesso = Date.now();
+  let eventi = g.eventi.filter(e => {
+    if (stato.sport === "preferiti" && !stato.preferiti.has(e.sport)) return false;
+    if (stato.sport !== "tutti" && stato.sport !== "preferiti" && e.sport !== stato.sport) return false;
+    if (!testo) return true;
+    const nome = (stato.dati.sport[e.sport] || {}).nome || e.sport;
+    return [nome, e.competizione, e.titolo, e.dettaglio, ...e.piattaforme].join(" ").toLowerCase().includes(testo);
+  });
+  if (!eventi.length) {
+    $("elenco").innerHTML = `<div class="vuoto"><b>${testo ? "Nessun risultato" : "Niente in programma"}</b>${
+      testo ? "Prova con un altro nome o canale." : "Per questo giorno non ci sono eventi con un canale confermato."}</div>`;
+    return;
+  }
+  let html = "", ultimaFascia = "";
+  for (const e of eventi) {
+    const info = stato.dati.sport[e.sport] || { nome: e.sport, colore: "#C9A45C" };
+    const inizio = new Date(e.inizio).getTime();
+    const passato = adesso > inizio + 3 * 3600e3;
+    const inOnda = adesso >= inizio && adesso <= inizio + 2 * 3600e3;
+    const f = fascia(e.ora);
+    if (f !== ultimaFascia) { html += `<div class="fascia">${f}</div>`; ultimaFascia = f; }
+    const pref = stato.preferiti.has(e.sport);
+    html += `<article class="evento${passato ? " passato" : ""}${inOnda ? " ora-in-onda" : ""}" style="--c:${info.colore}">
+      <div class="ora">${e.ora}${inOnda ? '<span class="in-onda">● IN ONDA</span>' : ""}</div>
+      <div class="corpo">
+        <div class="sport">${esc(info.nome)}</div>
+        <div class="titolo">${esc(e.titolo)}</div>
+        ${e.titolo !== e.competizione ? `<div class="dettaglio">${esc(e.competizione)}${e.dettaglio ? " · " + esc(e.dettaglio) : ""}</div>`
+          : e.dettaglio ? `<div class="dettaglio">${esc(e.dettaglio)}</div>` : ""}
+        <div class="tv">${e.piattaforme.map(p => `<span>${esc(p)}</span>`).join("")}</div>
+      </div>
+      <div class="azioni">
+        <button class="icona${pref ? " attiva" : ""}" data-pref="${e.sport}" aria-label="${pref ? "Togli dai preferiti" : "Aggiungi ai preferiti"} ${esc(info.nome)}">
+          <svg viewBox="0 0 24 24" fill="${pref ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+        </button>
+        ${passato ? "" : `<button class="icona" data-cal="${esc(e.inizio)}|${esc(e.titolo)}" aria-label="Aggiungi al calendario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+        </button>`}
+      </div>
+    </article>`;
+  }
+  const agg = new Date(stato.dati.aggiornato);
+  html += `<p class="nota">Orari italiani · aggiornato ${agg.getDate()} ${MESI[agg.getMonth()]} alle ${agg.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}</p>`;
+  $("elenco").innerHTML = html;
+}
+
+function calendario(inizioIso, titolo) {
+  const g = stato.dati.giorni[stato.giorno];
+  const e = g.eventi.find(x => x.inizio === inizioIso && x.titolo === titolo);
+  if (!e) return;
+  const fmt = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const inizio = new Date(e.inizio), fine = new Date(inizio.getTime() + 2 * 3600e3);
+  const nome = (stato.dati.sport[e.sport] || {}).nome || e.sport;
+  const pulisci = (s) => String(s).replace(/[,;\\]/g, m => "\\" + m).replace(/\n/g, " ");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Posto in Tribuna//IT", "BEGIN:VEVENT",
+    `UID:${fmt(inizio)}-${encodeURIComponent(e.titolo)}@postointribuna`, `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(inizio)}`, `DTEND:${fmt(fine)}`,
+    `SUMMARY:${pulisci(nome + " · " + e.titolo)}`,
+    `DESCRIPTION:${pulisci((e.competizione !== e.titolo ? e.competizione + " · " : "") + (e.dettaglio ? e.dettaglio + " · " : "") + "In TV: " + e.piattaforme.join(", "))}`,
+    `LOCATION:${pulisci(e.piattaforme.join(", "))}`,
+    "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:Tra 15 minuti", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = (nome + " " + e.titolo).replace(/[^\w\sàèéìòù-]/gi, "").slice(0, 60) + ".ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  avviso("Apri il file per aggiungerlo al calendario");
+}
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.i !== undefined) { stato.giorno = +t.dataset.i; disegnaGiorni(); disegnaFiltri(); disegna(); window.scrollTo({ top: 0 }); }
+  else if (t.dataset.s !== undefined) { stato.sport = t.dataset.s; disegnaFiltri(); disegna(); }
+  else if (t.dataset.pref !== undefined) {
+    const k = t.dataset.pref, nome = (stato.dati.sport[k] || {}).nome || k;
+    if (stato.preferiti.has(k)) { stato.preferiti.delete(k); avviso(`${nome} tolto dai preferiti`); }
+    else { stato.preferiti.add(k); avviso(`${nome} tra i preferiti ★`); }
+    salvaPref(); disegnaFiltri(); disegna();
+  }
+  else if (t.dataset.cal !== undefined) { const [i, ...r] = t.dataset.cal.split("|"); calendario(i, r.join("|")); }
+  else if (t.id === "btnCerca") {
+    const box = $("ricerca"); box.classList.toggle("aperta");
+    if (box.classList.contains("aperta")) $("campoCerca").focus(); else { $("campoCerca").value = ""; stato.testo = ""; disegna(); }
+  }
+});
+$("campoCerca").addEventListener("input", (ev) => { stato.testo = ev.target.value; disegna(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && stato.dati) disegna(); });
+setInterval(() => { if (stato.dati) disegna(); }, 60e3);
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+carica();
+</script>
+</body>
+</html>

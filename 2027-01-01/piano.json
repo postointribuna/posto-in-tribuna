@@ -1,0 +1,40 @@
+{
+  "giorno": "2027-01-01",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_sci_nordico.png",
+    "carosello_03_basket.png",
+    "carosello_04_football_americano.png",
+    "carosello_05_tennis.png",
+    "carosello_06_calcio.png"
+  ],
+  "post_singoli": [
+    {
+      "file": "post_sci_nordico.png",
+      "sport": "sci_nordico",
+      "pubblica_alle": "10:15",
+      "didascalia": "Sci nordico oggi in TV · Venerdì 1 gennaio\n\n11:45 Tour de Ski · Qualificazioni sprint · Rai Sport, Eurosport\n14:15 Tour de Ski · Finali sprint · Rai Sport, Eurosport\n16:30 Salto · Gara maschile · Rai Sport, Eurosport\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #scidifondo"
+    },
+    {
+      "file": "post_basket.png",
+      "sport": "basket",
+      "pubblica_alle": "21:30",
+      "didascalia": "Basket oggi in TV · Venerdì 1 gennaio\n\n23:00 NBA (Capodanno) · Sky Sport, NOW\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #basket"
+    },
+    {
+      "file": "curiosita_football_americano.png",
+      "sport": "football_americano",
+      "tipo": "curiosita",
+      "pubblica_alle": "13:00",
+      "didascalia": "La conversione da due punti è arrivata nel 1994\n\nDopo una meta, la NFL permette di scegliere: un punto calciando o due punti portando il pallone in end zone da vicino. L'opzione è stata adottata nel 1994, dopo averla provata in NFL Europe, mentre nel football universitario esiste dalla fine degli anni Cinquanta. Il primo a realizzarla fu Tom Tupa dei Cleveland Browns, alla prima giornata di quella stagione, che per questo si guadagnò il soprannome di «Two-Point Tupa».\n\nGli orari di tutti gli sport in TV ogni mattina su @postointribuna\n#postointribuna #sportintv #nfl"
+    }
+  ],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "10:00"
+    }
+  ],
+  "avvisi": []
+}

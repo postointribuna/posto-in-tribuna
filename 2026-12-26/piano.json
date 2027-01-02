@@ -1,0 +1,34 @@
+{
+  "giorno": "2026-12-26",
+  "carosello": [
+    "carosello_01_copertina.png",
+    "carosello_02_basket.png",
+    "carosello_03_football_americano.png",
+    "carosello_04_ciclismo.png",
+    "carosello_05_pallavolo.png",
+    "carosello_06_calcio.png"
+  ],
+  "post_singoli": [
+    {
+      "file": "post_ciclismo.png",
+      "sport": "ciclismo",
+      "pubblica_alle": "12:10",
+      "didascalia": "Ciclismo oggi in TV · Sabato 26 dicembre\n\n13:40 Ciclocross · Élite femminile · Eurosport, discovery+\n15:10 Ciclocross · Élite maschile · Eurosport, discovery+\n\nOrari italiani. Il palinsesto completo ogni mattina su @postointribuna\n#postointribuna #sportintv #ciclismo"
+    },
+    {
+      "file": "curiosita_pallavolo.png",
+      "sport": "pallavolo",
+      "tipo": "curiosita",
+      "pubblica_alle": "13:00",
+      "didascalia": "Il libero è arrivato soltanto nel 1998\n\nIl libero, il giocatore specializzato nella difesa, è una novità recente: la FIVB lo presentò a Tokyo, in conferenza stampa, il 20 aprile 1998. Le nazionali iniziarono a schierarlo già quell'estate, nella World League e nel World Grand Prix. Oggi è un ruolo fisso in ogni squadra, anche nelle sfide di Superlega e Serie A1 di questo Santo Stefano.\n\nGli orari di tutti gli sport in TV ogni mattina su @postointribuna\n#postointribuna #sportintv #volley"
+    }
+  ],
+  "storie": [
+    {
+      "video": "storia_mattino.mp4",
+      "immagine": "storia_mattino.png",
+      "pubblica_alle": "10:00"
+    }
+  ],
+  "avvisi": []
+}
